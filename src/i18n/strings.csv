@@ -1,0 +1,74 @@
+keys,es,en
+TITLE,Moneditas,Moneditas
+SCORE,Puntos,Score
+BEST,Récord,Best
+ALBUM,Álbum,Album
+ALBUM_PROGRESS,Álbum %d/%d,Album %d/%d
+NEW_GAME,Juego nuevo,New game
+CONFIRM_NEW_TITLE,¿Empezar de nuevo?,Start over?
+CONFIRM_NEW_TEXT,Vas a perder esta partida.,You'll lose this game.
+CONFIRM_NEW_YES,Empezar de nuevo,Start over
+OVER_TITLE,¡Se terminó!,Game over
+OVER_SCORE,Juntaste %s.,You made %s.
+OVER_BEST,Tu récord: %s,Your best: %s
+OVER_NEW_BEST,¡Nuevo récord!,New best!
+PLAY_AGAIN,Jugar de nuevo,Play again
+WIN_TITLE,¡Ganaste!,You won!
+WIN_TEXT,Llegaste al billete de $100. Seguí jugando para completar el álbum.,You made the $100 bill. Keep playing to complete the album.
+KEEP_PLAYING,Seguir jugando,Keep playing
+NEW_PIECE,¡Nueva pieza!,New piece!
+ALBUM_MISSING,Todavía no la conseguiste.,You haven't made this one yet.
+SETTINGS_TITLE,Ajustes,Settings
+SOUND_MUTE,Silenciar,Mute
+SOUND_UNMUTE,Activar el sonido,Unmute
+PIECE_C5_NAME,5 centavos,5 centavos
+PIECE_C5_MOTIF,Sol de Mayo,Sun of May
+PIECE_C5_CARD,(Texto en preparación.),(Text coming soon.)
+PIECE_C10_NAME,10 centavos,10 centavos
+PIECE_C10_MOTIF,Escudo nacional,National coat of arms
+PIECE_C10_CARD,(Texto en preparación.),(Text coming soon.)
+PIECE_C25_NAME,25 centavos,25 centavos
+PIECE_C25_MOTIF,Cabildo de Buenos Aires,Buenos Aires Cabildo
+PIECE_C25_CARD,(Texto en preparación.),(Text coming soon.)
+PIECE_C50_NAME,50 centavos,50 centavos
+PIECE_C50_MOTIF,Casa de Tucumán,Tucumán House
+PIECE_C50_CARD,(Texto en preparación.),(Text coming soon.)
+PIECE_P1_NAME,1 peso,1 peso
+PIECE_P1_MOTIF,Jacarandá,Jacaranda
+PIECE_P1_CARD,(Texto en preparación.),(Text coming soon.)
+PIECE_P2_NAME,2 pesos,2 pesos
+PIECE_P2_MOTIF,Palo borracho,Silk floss tree
+PIECE_P2_CARD,(Texto en preparación.),(Text coming soon.)
+PIECE_P5_NAME,5 pesos,5 pesos
+PIECE_P5_MOTIF,Arrayán,Arrayán
+PIECE_P5_CARD,(Texto en preparación.),(Text coming soon.)
+PIECE_P10_NAME,10 pesos,10 pesos
+PIECE_P10_MOTIF,Caldén,Caldén
+PIECE_P10_CARD,(Texto en preparación.),(Text coming soon.)
+PIECE_B20_NAME,20 pesos,20 pesos
+PIECE_B20_MOTIF,Guanaco,Guanaco
+PIECE_B20_CARD,(Texto en preparación.),(Text coming soon.)
+PIECE_B50_NAME,50 pesos,50 pesos
+PIECE_B50_MOTIF,Cóndor,Condor
+PIECE_B50_CARD,(Texto en preparación.),(Text coming soon.)
+PIECE_B100_NAME,100 pesos,100 pesos
+PIECE_B100_MOTIF,Taruca,Taruca
+PIECE_B100_CARD,(Texto en preparación.),(Text coming soon.)
+PIECE_B200_NAME,200 pesos,200 pesos
+PIECE_B200_MOTIF,Ballena franca austral,Southern right whale
+PIECE_B200_CARD,(Texto en preparación.),(Text coming soon.)
+PIECE_B500_NAME,500 pesos,500 pesos
+PIECE_B500_MOTIF,Yaguareté,Jaguar
+PIECE_B500_CARD,(Texto en preparación.),(Text coming soon.)
+PIECE_B1000_NAME,1000 pesos,1000 pesos
+PIECE_B1000_MOTIF,Hornero,Rufous hornero
+PIECE_B1000_CARD,(Texto en preparación.),(Text coming soon.)
+PIECE_B2000_NAME,2000 pesos,2000 pesos
+PIECE_B2000_MOTIF,(a definir),(to be decided)
+PIECE_B2000_CARD,(Texto en preparación.),(Text coming soon.)
+PIECE_B10000_NAME,10000 pesos,10000 pesos
+PIECE_B10000_MOTIF,Monumento a la Bandera,Flag Memorial
+PIECE_B10000_CARD,(Texto en preparación.),(Text coming soon.)
+PIECE_B20000_NAME,20000 pesos,20000 pesos
+PIECE_B20000_MOTIF,(a definir),(to be decided)
+PIECE_B20000_CARD,(Texto en preparación.),(Text coming soon.)

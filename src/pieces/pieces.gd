@@ -97,3 +97,16 @@ static func art_path(tier: int, full: bool) -> String:
 static func texture(tier: int, full: bool) -> Texture2D:
 	var path := art_path(tier, full)
 	return load(path) if ResourceLoader.exists(path) else null
+
+
+static func name_key(tier: int) -> String:
+	return "PIECE_%s_NAME" % id(tier).to_upper()
+
+
+static func motif_key(tier: int) -> String:
+	return "PIECE_%s_MOTIF" % id(tier).to_upper()
+
+
+## What the piece bought when it came out (the album card's text).
+static func card_key(tier: int) -> String:
+	return "PIECE_%s_CARD" % id(tier).to_upper()

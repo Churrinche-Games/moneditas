@@ -58,3 +58,18 @@ func test_every_tier_has_an_ink() -> void:
 func test_art_paths() -> void:
 	assert_eq(Pieces.art_path(3, true), "res://src/pieces/art/c25-full.svg")
 	assert_eq(Pieces.art_path(17, false), "res://src/pieces/art/b20000-simple.svg")
+
+
+func test_text_keys() -> void:
+	assert_eq(Pieces.name_key(3), "PIECE_C25_NAME")
+	assert_eq(Pieces.motif_key(11), "PIECE_B100_MOTIF")
+	assert_eq(Pieces.card_key(17), "PIECE_B20000_CARD")
+
+
+func test_every_piece_has_its_texts_in_both_languages() -> void:
+	for lang in ["es", "en"]:
+		TranslationServer.set_locale(lang)
+		for t in range(1, 18):
+			for key in [Pieces.name_key(t), Pieces.motif_key(t), Pieces.card_key(t)]:
+				assert_ne(String(TranslationServer.translate(key)), key, "%s in %s" % [key, lang])
+	TranslationServer.set_locale("en")
