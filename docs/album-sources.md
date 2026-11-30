@@ -61,3 +61,7 @@ Three cards get a "Hoy" line: 50¢, $500 and $20000.
 | $2000 | Salió en 2023, cuando tres o cuatro caramelos costaban unos $43: con este, más de 130 caramelos. | Out in 2023, when three or four sweets cost about $43: this bought more than 130 of them. |
 | $10000 | Salió en 2024. A principios de ese año, 40 turrones ($250) o 16 juguitos ($600). | Out in 2024. Early that year: 40 turrones ($250 each) or 16 juice boxes ($600 each). |
 | $20000 | Salió a fines de 2024: más de dos kilos y medio de asado ($7.524 el kilo). Hoy: diez sobres de figuritas del Mundial. | Out in late 2024: over two and a half kilos of asado (barbecue ribs, $7,524 a kilo). Today: ten packs of World Cup stickers. |
+
+## Ideas for the next pass (Juan, 2026-11-30)
+
+Yerba mate, mate cocido and snack prices (a bag of chips, no brand names), to vary the cards more.

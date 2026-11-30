@@ -31,4 +31,19 @@ check test_inks_match_pieces_gd '[ "${#inks[@]}" = 17 ] && [ -z "$bad" ]'
 
 # No text in the drawings: the value is set by the game.
 check test_no_text_in_the_art '! grep -l "<text" "$art"/*.svg > /dev/null 2>&1'
+
+# The brand art (app icon, Android adaptive icon layers, feature graphic), by tools/art/brand.mjs.
+brand="$root/src/brand"
+node "$root/tools/art/brand.mjs" > /dev/null
+check test_brand_is_reproducible 'git -C "$root" diff --quiet -- src/brand && [ -z "$(git -C "$root" ls-files --others --exclude-standard -- src/brand)" ]'
+missing_brand=""
+for f in icon icon-foreground icon-background icon-monochrome feature sound-on sound-off; do [ -f "$brand/$f.svg" ] || missing_brand+=" $f"; done
+check test_brand_files_exist '[ -z "$missing_brand" ]'
+# The icon and the feature graphic are opaque (Play rejects transparency): a paper rect fills them.
+opaque=""
+for f in icon icon-background feature; do
+  grep -q '<rect x="0" y="0" width="100%" height="100%" fill="#f1e6d6"/>' "$brand/$f.svg" 2>/dev/null || opaque+=" $f"
+done
+check test_brand_backgrounds_are_opaque '[ -z "$opaque" ]'
+check test_project_and_android_use_the_icons 'grep -qxF "config/icon=\"res://src/brand/icon.svg\"" "$root/project.godot" && grep -qF "launcher_icons/adaptive_monochrome_432x432=\"res://src/brand/icon-monochrome.svg\"" "$root/export_presets.cfg"'
 exit "$fail"

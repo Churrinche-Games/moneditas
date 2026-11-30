@@ -55,13 +55,22 @@ function placed(piece, level, box) {
   return `<g transform="translate(${x} ${y}) scale(${+s.toFixed(4)}) translate(${-fx} ${-fy})">\n${m.items.join("\n")}\n</g>`;
 }
 
-export function pieceSvg(index, level) {
+/** A piece's drawing as {w, h, body}: the SVG's size in units and its contents, for placing elsewhere. */
+export function pieceParts(index, level, coinBox) {
+  const svgText = pieceSvg(index, level, coinBox);
+  const [, w, h] = svgText.match(/viewBox="0 0 (\d+) (\d+)"/);
+  const body = svgText.slice(svgText.indexOf(">") + 2, svgText.lastIndexOf("</svg>") - 1);
+  return { w: +w, h: +h, body };
+}
+
+/** coinBox: where a coin's motif goes; the default leaves room below it for the value. */
+export function pieceSvg(index, level, coinBox = [44, 14, 112]) {
   const p = PIECES[index];
   const d = new Drawing(level);
   if (index < FIRST_BILL) {
     d.circle(100, 100, 96, { fill: PAPER, stroke: p.ink, "stroke-width": 3 * level.ow });
     d.circle(100, 100, 87, { fill: "none", stroke: p.ink, "stroke-width": 1.2 * level.ln });
-    return svg(200, 200, d.items.join("\n") + "\n" + placed(p, level, [44, 14, 112]));
+    return svg(200, 200, d.items.join("\n") + "\n" + placed(p, level, coinBox));
   }
   d.add("rect", { x: 2, y: 2, width: 296, height: 146, rx: 8, fill: PAPER, stroke: p.ink, "stroke-width": 3 * level.ow });
   const frame = `<rect x="10" y="10" width="280" height="130" rx="4" fill="none" stroke="${p.ink}" stroke-width="${+(1.2 * level.ln).toFixed(2)}"/>`;
