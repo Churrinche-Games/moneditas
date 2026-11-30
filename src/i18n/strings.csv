@@ -35,40 +35,40 @@ PIECE_C50_MOTIF,Casa de Tucumán,Tucumán House
 PIECE_C50_CARD,Salió en 1992. Con dos de estas te llevabas un huevito de chocolate con sorpresa. Hoy: no sirve ni de vuelto.,Out in 1992. Two of these got you a chocolate surprise egg. Today: not even worth giving as change.
 PIECE_P1_NAME,1 peso,1 peso
 PIECE_P1_MOTIF,Jacarandá,Jacaranda
-PIECE_P1_CARD,Salió en 2017. El colectivo costaba $6: con seis de estas viajabas.,Out in 2017. The bus was $6: six of these got you a ride.
+PIECE_P1_CARD,"Salió a fines de 2017, con el alfajor a unos $28: con esta, ni el envoltorio.","Out in late 2017, with an alfajor at about $28: this didn't even cover the wrapper."
 PIECE_P2_NAME,2 pesos,2 pesos
 PIECE_P2_MOTIF,Palo borracho,Silk floss tree
-PIECE_P2_CARD,"Salió en 2018, con el colectivo arriba de $10: hacían falta más de cinco.","Out in 2018, with the bus above $10: you needed more than five."
+PIECE_P2_CARD,"Salió en 2018, el año del Mundial de Rusia: para un sobre de figuritas ($15) hacían falta ocho.","Out in 2018, the year of the Russia World Cup: a pack of stickers ($15) took eight of these."
 PIECE_P5_NAME,5 pesos,5 pesos
 PIECE_P5_MOTIF,Arrayán,Arrayán
-PIECE_P5_CARD,Salió en 2017. Casi un boleto de colectivo ($6).,Out in 2017. Almost a bus ticket ($6).
+PIECE_P5_CARD,Salió a fines de 2017. Con dos te comprabas el alfajor más barato del conurbano ($10).,Out in late 2017. Two of these bought the cheapest alfajor in the suburbs ($10).
 PIECE_P10_NAME,10 pesos,10 pesos
 PIECE_P10_MOTIF,Caldén,Caldén
-PIECE_P10_CARD,"Salió a fines de 2018, con el colectivo arriba de $10: nació corta.","Out in late 2018, with the bus above $10: short from day one."
+PIECE_P10_CARD,Salió a fines de 2018 y no alcanzaba para un sobre de figuritas del Mundial ($15): nació corta.,"Out in late 2018, and not enough for a pack of World Cup stickers ($15): short from day one."
 PIECE_B20_NAME,20 pesos,20 pesos
 PIECE_B20_MOTIF,Guanaco,Guanaco
-PIECE_B20_CARD,Salió en 2017: tres viajes en colectivo ($6) y te sobraban $2.,Out in 2017: three bus rides ($6 each) and $2 left over.
+PIECE_B20_CARD,Salió en 2017: dos alfajores de los baratos ($10 cada uno).,Out in 2017: two cheap alfajores ($10 each).
 PIECE_B50_NAME,50 pesos,50 pesos
 PIECE_B50_MOTIF,Cóndor,Condor
-PIECE_B50_CARD,Salió en 2018: cinco viajes en colectivo ($10).,Out in 2018: five bus rides ($10 each).
+PIECE_B50_CARD,"Salió en 2018, el año del Mundial de Rusia: tres sobres de figuritas ($15) y te sobraban $5.","Out in 2018, the year of the Russia World Cup: three packs of stickers ($15 each) and $5 left over."
 PIECE_B100_NAME,100 pesos,100 pesos
 PIECE_B100_MOTIF,Taruca,Taruca
-PIECE_B100_CARD,"Salió a fines de 2018, con el colectivo arriba de $10: no llegaba a diez viajes.","Out in late 2018, with the bus above $10: not even ten rides."
+PIECE_B100_CARD,Salió a fines de 2018: seis sobres de figuritas del Mundial ($15) y vuelto.,"Out in late 2018: six packs of World Cup stickers ($15 each), with change."
 PIECE_B200_NAME,200 pesos,200 pesos
 PIECE_B200_MOTIF,Ballena franca austral,Southern right whale
-PIECE_B200_CARD,Salió en 2016: 33 viajes en colectivo ($6).,Out in 2016: 33 bus rides ($6 each).
+PIECE_B200_CARD,Salió a fines de 2016. Pocos meses después un alfajor rondaba los $28: te alcanzaba para siete.,Out in late 2016. A few months later an alfajor was about $28: this got you seven.
 PIECE_B500_NAME,500 pesos,500 pesos
 PIECE_B500_MOTIF,Yaguareté,Jaguar
-PIECE_B500_CARD,Salió en 2016: 83 viajes en colectivo ($6). Hoy: ni uno.,Out in 2016: 83 bus rides ($6 each). Today: not even one.
+PIECE_B500_CARD,Salió en 2016. Para el Mundial de 2018 te compraba 33 sobres de figuritas ($15). Hoy: ni uno.,Out in 2016. At the 2018 World Cup it bought 33 packs of stickers ($15 each). Today: not even one.
 PIECE_B1000_NAME,1000 pesos,1000 pesos
 PIECE_B1000_MOTIF,Hornero,Rufous hornero
-PIECE_B1000_CARD,Salió en 2017: 166 viajes en colectivo ($6).,Out in 2017: 166 bus rides ($6 each).
+PIECE_B1000_CARD,"Salió en 2017: 35 alfajores, a unos $28 cada uno.","Out in 2017: 35 alfajores, at about $28 each."
 PIECE_B2000_NAME,2000 pesos,2000 pesos
 PIECE_B2000_MOTIF,Instituto Malbrán,Malbrán Institute
-PIECE_B2000_CARD,"Salió en 2023, con el colectivo arriba de $40: no llegaba a 50 viajes.","Out in 2023, with the bus above $40: not even 50 rides."
+PIECE_B2000_CARD,"Salió en 2023. Con lo que costaba un sobre de figuritas en el Mundial de Qatar ($150), te llevabas 13.","Out in 2023. At the Qatar World Cup's price for a pack of stickers ($150), it bought 13."
 PIECE_B10000_NAME,10000 pesos,10000 pesos
 PIECE_B10000_MOTIF,La bandera,The flag
-PIECE_B10000_CARD,Salió en 2024: un kilo y medio de asado.,Out in 2024: a kilo and a half of asado (barbecue ribs).
+PIECE_B10000_CARD,"Salió en 2024. A principios de ese año, 50 alfajores de los más baratos ($200) o 14 de marca ($700).",Out in 2024. Early that year: 50 of the cheapest alfajores ($200) or 14 branded ones ($700).
 PIECE_B20000_NAME,20000 pesos,20000 pesos
 PIECE_B20000_MOTIF,Casa natal de Alberdi,Alberdi's birthplace
-PIECE_B20000_CARD,Salió a fines de 2024: más de dos kilos y medio de asado. Hoy: 20 viajes en colectivo.,Out in late 2024: over two and a half kilos of asado (barbecue ribs). Today: 20 bus rides.
+PIECE_B20000_CARD,Salió a fines de 2024. A comienzos de ese año pagaba 20 alfajores triples ($1000). Hoy: diez sobres de figuritas del Mundial.,Out in late 2024. Early that year it paid for 20 triple alfajores ($1000 each). Today: ten packs of World Cup stickers.
