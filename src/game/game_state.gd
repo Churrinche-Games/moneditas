@@ -60,13 +60,14 @@ func tiers_present() -> Array[int]:
 	return out
 
 
+## The rng state is a 64-bit int, kept as a string because JSON numbers lose its low bits.
 func to_dict() -> Dictionary:
 	return {
 		"cells": Array(cells),
 		"score_cents": score_cents,
 		"over": over,
 		"seed": seed,
-		"rng_state": rng_state,
+		"rng": str(rng_state),
 	}
 
 
@@ -76,5 +77,5 @@ static func from_dict(d: Dictionary) -> GameState:
 	s.score_cents = d.score_cents
 	s.over = d.over
 	s.seed = d.seed
-	s.rng_state = d.rng_state
+	s.rng_state = String(d.rng).to_int()
 	return s
