@@ -315,7 +315,8 @@ export function casaAlberdi(dr, ink) {
 }
 
 /** A headshot: head and long neck rising from the bottom, three-quarter view facing right. */
-function headshot(dr, ink, { sil, ears, eye, tone, details }) {
+function headshot(dr, ink, { sil, ears, eye, tone, details, behind = () => {} }) {
+  behind();
   for (const e of ears) {
     dr.path(e, { fill: PAPER });
     dr.engrave(e, ink, () => 0.55, HLINES);
@@ -349,12 +350,17 @@ export function guanacoHead(dr, ink) {
   });
 }
 
-/** $100: a young taruca's head and neck: big round ears, the dark Y on its face, a white throat. */
+/** $100: a young taruca buck's head and neck: short forked antlers, big ears, a white throat. */
 export function tarucaHead(dr, ink) {
   headshot(dr, ink, {
     sil: "M56,200 C58,170 70,140 88,120 C98,106 104,92 108,80 C110,62 124,48 142,46 C156,44 168,52 174,62 C180,70 186,76 184,84 C182,90 174,92 166,92 C158,94 152,98 148,106 C140,120 136,146 138,200 Z",
-    ears: [leaf(126, 56, -2.35, 46, 15), leaf(146, 50, -1.15, 44, 15)],
+    ears: [leaf(124, 58, -2.45, 38, 12), leaf(148, 52, -1.0, 36, 12)],
     eye: [154, 66, 5],
+    // Two antlers, each a stem that forks into two tines (the taruca's simple fork).
+    behind: () => {
+      dr.line("M134,52 C130,40 128,30 124,20 M128,32 C122,28 116,26 110,26", ink, 4.6);
+      dr.line("M146,50 C148,38 150,28 150,16 M149,30 C154,24 160,20 166,18", ink, 4.6);
+    },
     tone: (x, y) => {
       if (ell(x, y, 142, 132, 16, 34) < 1) return 0.04; // white throat patch
       if (x > 170 && y > 74) return 0.35; // pale muzzle
