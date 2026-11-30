@@ -1,0 +1,55 @@
+extends GutTest
+## The 17 pieces: values, labels and kinds.
+
+
+func test_there_are_17_and_the_win_is_the_100_bill() -> void:
+	assert_eq(Pieces.COUNT, 17)
+	assert_eq(Pieces.IDS.size(), 17)
+	assert_eq(Pieces.value_cents(Pieces.WIN_TIER), 10000)
+
+
+func test_values() -> void:
+	assert_eq(Pieces.value_cents(1), 5)
+	assert_eq(Pieces.value_cents(11), 10000)
+	assert_eq(Pieces.value_cents(17), 2000000)
+	var expected := [
+		5,
+		10,
+		25,
+		50,
+		100,
+		200,
+		500,
+		1000,
+		2000,
+		5000,
+		10000,
+		20000,
+		50000,
+		100000,
+		200000,
+		1000000,
+		2000000
+	]
+	for t in range(1, 18):
+		assert_eq(Pieces.value_cents(t), expected[t - 1], "tier %d" % t)
+
+
+func test_labels() -> void:
+	assert_eq(Pieces.label(1), "5¢")
+	assert_eq(Pieces.label(3), "25¢")
+	assert_eq(Pieces.label(5), "$1")
+	assert_eq(Pieces.label(11), "$100")
+	assert_eq(Pieces.label(17), "$20000")
+
+
+func test_coins_then_bills() -> void:
+	assert_false(Pieces.is_bill(8))
+	assert_true(Pieces.is_bill(Pieces.FIRST_BILL))
+	assert_eq(Pieces.FIRST_BILL, 9)
+	assert_true(Pieces.is_bill(17))
+
+
+func test_every_tier_has_an_ink() -> void:
+	for t in range(1, 18):
+		assert_eq(Pieces.ink(t).a, 1.0)
