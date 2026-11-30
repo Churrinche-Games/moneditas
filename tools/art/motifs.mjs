@@ -367,7 +367,6 @@ export function tarucaHead(dr, ink) {
       return 0.55 + 0.3 * clamp(ell(x, y, 114, 116, 70, 90)) ** 3;
     },
     details: () => {
-      dr.path("M160,54 C166,62 170,70 176,80 L172,82 C166,74 160,64 156,56 Z", { fill: ink }); // the dark stripe down the face
       dr.ellipse(182, 86, 4, 3, { fill: ink }); // nose
       dr.line("M120,48 C126,56 130,62 132,68 M150,40 C154,48 156,54 156,60", ink, 1.1); // inside the ears
     },

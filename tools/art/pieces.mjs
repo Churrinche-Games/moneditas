@@ -11,6 +11,11 @@ const NEW = [0, 0, 200];
 const ANIMAL = [10, 18, 200];
 /** Headshots are zoomed in like the bills' portraits: the neck runs off the bottom of the frame. */
 const HEADSHOT = [10, 8, 170];
+/** Bichoku's full-body animals, zoomed in on the head the same way: [x, y, size] of their frame. */
+const CONDOR_HEAD = [-22, 0, 218];
+const BALLENA_HEAD = [-10, -12, 220];
+const YAGUARETE_HEAD = [-76, -6, 260];
+const HORNERO_HEAD = [-26, -10, 214];
 
 export const PIECES = [
   { id: "c5", ink: "#a35f2c", draw: M.sol, frame: NEW },
@@ -22,11 +27,11 @@ export const PIECES = [
   { id: "p5", ink: "#a0522d", draw: M.arrayan, frame: NEW },
   { id: "p10", ink: "#5a6b2e", draw: M.calden, frame: NEW },
   { id: "b20", ink: "#9c3b2e", draw: M.guanacoHead, frame: NEW, box: HEADSHOT },
-  { id: "b50", ink: "#4f5a66", draw: A.condor, frame: ANIMAL },
+  { id: "b50", ink: "#4f5a66", draw: A.condor, frame: ANIMAL, box: CONDOR_HEAD },
   { id: "b100", ink: "#6a3f86", draw: M.tarucaHead, frame: NEW, box: HEADSHOT },
-  { id: "b200", ink: "#2a6a6e", draw: A.ballena, frame: ANIMAL },
-  { id: "b500", ink: "#3d7a45", draw: A.yaguarete, frame: ANIMAL },
-  { id: "b1000", ink: "#b5532a", draw: A.hornero, frame: ANIMAL },
+  { id: "b200", ink: "#2a6a6e", draw: A.ballena, frame: ANIMAL, box: BALLENA_HEAD },
+  { id: "b500", ink: "#3d7a45", draw: A.yaguarete, frame: ANIMAL, box: YAGUARETE_HEAD },
+  { id: "b1000", ink: "#b5532a", draw: A.hornero, frame: ANIMAL, box: HORNERO_HEAD },
   { id: "b2000", ink: "#8a4a62", draw: M.malbran, frame: NEW },
   { id: "b10000", ink: "#2f5f8f", draw: M.bandera, frame: NEW },
   { id: "b20000", ink: "#6b4a2a", draw: M.casaAlberdi, frame: NEW },
@@ -60,7 +65,7 @@ export function pieceSvg(index, level) {
   }
   d.add("rect", { x: 2, y: 2, width: 296, height: 146, rx: 8, fill: PAPER, stroke: p.ink, "stroke-width": 3 * level.ow });
   const frame = `<rect x="10" y="10" width="280" height="130" rx="4" fill="none" stroke="${p.ink}" stroke-width="${+(1.2 * level.ln).toFixed(2)}"/>`;
-  const clip = `<clipPath id="inside"><rect x="10" y="10" width="280" height="130" rx="4"/></clipPath>`;
+  const clip = `<clipPath id="inside"><rect x="10" y="10" width="186" height="130" rx="4"/></clipPath>`;
   const motif = `<g clip-path="url(#inside)">\n${placed(p, level, p.box ?? [16, 12, 126])}\n</g>`;
   return svg(300, 150, `${clip}\n${d.items.join("\n")}\n${motif}\n${frame}`);
 }

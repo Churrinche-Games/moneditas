@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" width="600" height="300">
-<clipPath id="inside"><rect x="10" y="10" width="280" height="130" rx="4"/></clipPath>
+<clipPath id="inside"><rect x="10" y="10" width="186" height="130" rx="4"/></clipPath>
 <rect x="2" y="2" width="296" height="146" rx="8" fill="#f1e6d6" stroke="#8a4a62" stroke-width="6.6"/>
 <g clip-path="url(#inside)">
 <g transform="translate(16 12) scale(0.63) translate(0 0)">
