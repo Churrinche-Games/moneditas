@@ -23,7 +23,7 @@ SOUND_MUTE,Silenciar,Mute
 SOUND_UNMUTE,Activar el sonido,Unmute
 PIECE_C5_NAME,5 centavos,5 centavos
 PIECE_C5_MOTIF,Sol de Mayo,Sun of May
-PIECE_C5_CARD,Salió en 1992. Con una de estas te comprabas un chicle de globo.,Out in 1992. One of these bought a bubble-gum chew.
+PIECE_C5_CARD,"Salió en 1992. Con una de estas te comprabas un chicle de globo, con su historieta y a veces un tatuaje.","Out in 1992. One of these bought a bubble-gum chew, with its little comic and sometimes a temporary tattoo."
 PIECE_C10_NAME,10 centavos,10 centavos
 PIECE_C10_MOTIF,Escudo nacional,National coat of arms
 PIECE_C10_CARD,Salió en 1992. Alcanzaba para un chicle relleno.,Out in 1992. Enough for a filled chewing gum.
@@ -38,10 +38,10 @@ PIECE_P1_MOTIF,Jacarandá,Jacaranda
 PIECE_P1_CARD,"Salió a fines de 2017, con el alfajor a unos $28: con esta, ni el envoltorio.","Out in late 2017, with an alfajor at about $28: this didn't even cover the wrapper."
 PIECE_P2_NAME,2 pesos,2 pesos
 PIECE_P2_MOTIF,Palo borracho,Silk floss tree
-PIECE_P2_CARD,"Salió en 2018, el año del Mundial de Rusia: para un sobre de figuritas ($15) hacían falta ocho.","Out in 2018, the year of the Russia World Cup: a pack of stickers ($15) took eight of these."
+PIECE_P2_CARD,Salió a fines de 2018. Para una gaseosa y un alfajor en un kiosco porteño ($85) hacían falta 43.,Out in late 2018. A soft drink and an alfajor at a Buenos Aires kiosk ($85) took 43 of these.
 PIECE_P5_NAME,5 pesos,5 pesos
 PIECE_P5_MOTIF,Arrayán,Arrayán
-PIECE_P5_CARD,Salió a fines de 2017. Con dos te comprabas el alfajor más barato del conurbano ($10).,Out in late 2017. Two of these bought the cheapest alfajor in the suburbs ($10).
+PIECE_P5_CARD,Salió a fines de 2017. El sachet de leche ya pasaba los $15 desde el año anterior: hacían falta más de tres.,Out in late 2017. A sachet of milk had cost over $15 since the year before: it took more than three of these.
 PIECE_P10_NAME,10 pesos,10 pesos
 PIECE_P10_MOTIF,Caldén,Caldén
 PIECE_P10_CARD,Salió a fines de 2018 y no alcanzaba para un sobre de figuritas del Mundial ($15): nació corta.,"Out in late 2018, and not enough for a pack of World Cup stickers ($15): short from day one."
@@ -53,10 +53,10 @@ PIECE_B50_MOTIF,Cóndor,Condor
 PIECE_B50_CARD,"Salió en 2018, el año del Mundial de Rusia: tres sobres de figuritas ($15) y te sobraban $5.","Out in 2018, the year of the Russia World Cup: three packs of stickers ($15 each) and $5 left over."
 PIECE_B100_NAME,100 pesos,100 pesos
 PIECE_B100_MOTIF,Taruca,Taruca
-PIECE_B100_CARD,Salió a fines de 2018: seis sobres de figuritas del Mundial ($15) y vuelto.,"Out in late 2018: six packs of World Cup stickers ($15 each), with change."
+PIECE_B100_CARD,"Salió a fines de 2018: una gaseosa y un alfajor en un kiosco porteño ($85), y te sobraba vuelto.","Out in late 2018: a soft drink and an alfajor at a Buenos Aires kiosk ($85), with change to spare."
 PIECE_B200_NAME,200 pesos,200 pesos
 PIECE_B200_MOTIF,Ballena franca austral,Southern right whale
-PIECE_B200_CARD,Salió a fines de 2016. Pocos meses después un alfajor rondaba los $28: te alcanzaba para siete.,Out in late 2016. A few months later an alfajor was about $28: this got you seven.
+PIECE_B200_CARD,"Salió a fines de 2016, con el sachet de leche a $15,45: doce sachets.","Out in late 2016, with a sachet of milk at $15.45: twelve sachets."
 PIECE_B500_NAME,500 pesos,500 pesos
 PIECE_B500_MOTIF,Yaguareté,Jaguar
 PIECE_B500_CARD,Salió en 2016. Para el Mundial de 2018 te compraba 33 sobres de figuritas ($15). Hoy: ni uno.,Out in 2016. At the 2018 World Cup it bought 33 packs of stickers ($15 each). Today: not even one.
@@ -65,10 +65,10 @@ PIECE_B1000_MOTIF,Hornero,Rufous hornero
 PIECE_B1000_CARD,"Salió en 2017: 35 alfajores, a unos $28 cada uno.","Out in 2017: 35 alfajores, at about $28 each."
 PIECE_B2000_NAME,2000 pesos,2000 pesos
 PIECE_B2000_MOTIF,Instituto Malbrán,Malbrán Institute
-PIECE_B2000_CARD,"Salió en 2023. Con lo que costaba un sobre de figuritas en el Mundial de Qatar ($150), te llevabas 13.","Out in 2023. At the Qatar World Cup's price for a pack of stickers ($150), it bought 13."
+PIECE_B2000_CARD,"Salió en 2023, cuando tres o cuatro caramelos costaban unos $43: con este, más de 130 caramelos.","Out in 2023, when three or four sweets cost about $43: this bought more than 130 of them."
 PIECE_B10000_NAME,10000 pesos,10000 pesos
 PIECE_B10000_MOTIF,La bandera,The flag
-PIECE_B10000_CARD,"Salió en 2024. A principios de ese año, 50 alfajores de los más baratos ($200) o 14 de marca ($700).",Out in 2024. Early that year: 50 of the cheapest alfajores ($200) or 14 branded ones ($700).
+PIECE_B10000_CARD,"Salió en 2024. A principios de ese año, 40 turrones ($250) o 16 juguitos ($600).",Out in 2024. Early that year: 40 turrones ($250 each) or 16 juice boxes ($600 each).
 PIECE_B20000_NAME,20000 pesos,20000 pesos
 PIECE_B20000_MOTIF,Casa natal de Alberdi,Alberdi's birthplace
-PIECE_B20000_CARD,Salió a fines de 2024. A comienzos de ese año pagaba 20 alfajores triples ($1000). Hoy: diez sobres de figuritas del Mundial.,Out in late 2024. Early that year it paid for 20 triple alfajores ($1000 each). Today: ten packs of World Cup stickers.
+PIECE_B20000_CARD,Salió a fines de 2024: más de dos kilos y medio de asado ($7.524 el kilo). Hoy: diez sobres de figuritas del Mundial.,"Out in late 2024: over two and a half kilos of asado (barbecue ribs, $7,524 a kilo). Today: ten packs of World Cup stickers."
