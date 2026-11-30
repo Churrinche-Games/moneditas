@@ -67,6 +67,9 @@ func _ready() -> void:
 	_progress = _store.load_progress()
 	sound = KitSound.new()
 	add_child(sound)
+	for effect in effects():
+		sound.add_effect(effect, load("res://src/sound/%s.wav" % effect))
+	sound.set_music(load("res://src/sound/music.wav"))
 	_build()
 	_apply_sound()
 	var saved := _store.load_game()
@@ -87,6 +90,14 @@ func _notification(what: int) -> void:
 			_save()
 		NOTIFICATION_WM_GO_BACK_REQUEST:
 			_on_back()
+
+
+## Every sound effect: a slide, merge_<tier> for making each tier (2..17), and the moments.
+static func effects() -> Array[StringName]:
+	var out: Array[StringName] = [&"slide", &"discover", &"over", &"win", &"pop"]
+	for tier in range(2, Pieces.COUNT + 1):
+		out.append(StringName("merge_%d" % tier))
+	return out
 
 
 func sound_button() -> Button:
@@ -138,13 +149,26 @@ func swipe(dir: Vector2i) -> void:
 	_save()
 	board.play_turn(turn)
 	_refresh()
+	_play_turn_sound(turn)
+	var shown := false
 	for tier in found:
 		if not (won and tier == Pieces.WIN_TIER):
 			toast.show_piece(tier)
+			shown = true
+	if shown:
+		sound.play(&"discover")
 	if won:
 		_show_win()
 	elif state.over:
 		_show_over(new_best)
+
+
+## The highest merge's sound, or a plain slide.
+func _play_turn_sound(turn: GameState.Turn) -> void:
+	var top := 0
+	for m: Dictionary in turn.move.merges:
+		top = maxi(top, m.tier)
+	sound.play(StringName("merge_%d" % top) if top else &"slide")
 
 
 func _unhandled_input(event: InputEvent) -> void:
