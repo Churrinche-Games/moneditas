@@ -167,69 +167,81 @@ export function casaTucuman(dr, ink) {
   dr.line("M6,168 L194,168", ink, 1.8);
 }
 
-/** A tree: a crown over a trunk, both engraved. */
-function tree(dr, ink, trunk, crownPath, crownTone, trunkTone = () => 0.5) {
-  dr.path(trunk, { fill: PAPER });
-  dr.engrave(trunk, ink, trunkTone, { circles: [-400, 100], r0: 420, r1: 660, a0: -0.3, a1: 0.3, sp: 2.6 });
-  dr.outline(trunk, ink);
-  dr.path(crownPath, { fill: PAPER });
-  dr.engrave(crownPath, ink, crownTone, HLINES);
-  dr.outline(crownPath, ink);
-}
+/** Lines that run along a trunk (nearly vertical). */
+const VLINES = { circles: [-400, 100], r0: 420, r1: 660, a0: -0.3, a1: 0.3, sp: 2.6 };
 
-/** $1: the jacarandá: a wide, airy crown in blossom on a forked trunk. */
-export function jacaranda(dr, ink) {
-  const trunk = "M92,186 C94,160 96,140 90,118 L80,100 L88,98 L98,114 L104,96 L112,98 L106,120 C104,140 106,162 110,186 Z";
-  const c = crown(100, 74, 78, 42, 9, 0.1);
-  tree(dr, ink, trunk, c, (x, y) => {
-    const f = clamp(ell(x, y, 100, 66, 78, 42));
-    // Clusters of blossom stay pale; shade under the crown.
-    const blossom = Math.sin(x * 0.21) * Math.sin(y * 0.27) > 0.35;
-    return blossom ? 0.08 : 0.3 + 0.55 * f ** 2 + (y > 90 ? 0.15 : 0);
-  });
-  dr.line("M60,188 L140,188", ink, 1.8);
-}
-
-/** $2: the palo borracho: a bottle-shaped, thorny trunk under a spreading crown. */
-export function paloBorracho(dr, ink) {
-  const trunk = "M80,186 C64,160 64,130 82,106 C88,96 92,84 92,72 L108,72 C108,84 112,96 118,106 C136,130 136,160 120,186 Z";
-  const c = crown(100, 56, 70, 30, 7, 0.12);
-  tree(dr, ink, trunk, c, (x, y) => {
-    const f = clamp(ell(x, y, 100, 50, 70, 30));
-    return 0.35 + 0.5 * f ** 2 + (y > 66 ? 0.12 : 0);
-  }, (x) => 0.18 + 0.5 * clamp((x - 70) / 64) ** 2);
-  for (const [x, y] of [[80, 150], [92, 132], [110, 160], [118, 138], [100, 172], [86, 118], [112, 114]]) {
-    dr.path(`M${x - 2.5},${y + 2} L${x},${y - 4} L${x + 2.5},${y + 2} Z`, { fill: ink });
-  }
-  dr.line("M50,188 L150,188", ink, 1.8);
-}
-
-/** $5: the arrayán: smooth, twisting cinnamon trunks with pale patches, a small dense crown. */
-export function arrayan(dr, ink) {
-  const trunks = [
-    "M70,186 C64,160 82,140 74,112 C70,96 76,80 84,70 L92,74 C86,86 82,100 86,114 C94,140 78,162 84,186 Z",
-    "M98,186 C104,158 92,136 100,108 C104,92 100,78 98,66 L108,66 C110,80 114,94 110,110 C104,136 116,160 112,186 Z",
-    "M124,186 C120,162 134,144 126,118 C122,104 118,90 116,78 L124,76 C128,90 134,104 136,118 C142,146 130,164 138,186 Z",
-  ];
-  const c = crown(100, 52, 64, 30, 11, 0.1);
+/** A leafy clump: a bumpy disc, shaded towards its lower right like a rounded mass of leaves. */
+function clump(dr, ink, cx, cy, r, { pale = () => false, shade = 0 } = {}) {
+  const c = crown(cx, cy, r, r * 0.86, 7, 0.09);
   dr.path(c, { fill: PAPER });
-  dr.engrave(c, ink, (x, y) => 0.55 + 0.35 * clamp(ell(x, y, 100, 48, 64, 30)) ** 2, HLINES);
-  dr.outline(c, ink);
-  for (const t of trunks) {
+  dr.engrave(c, ink, (x, y) => {
+    if (pale(x, y)) return 0.06;
+    const d = clamp(ell(x, y, cx - r * 0.25, cy - r * 0.3, r * 1.3, r * 1.2));
+    return 0.18 + shade + 0.6 * d ** 2;
+  }, HLINES);
+  dr.outline(c, ink, 1.6);
+}
+
+/** A tree: the trunk and branches, then the clumps from back to front, then the ground. */
+function tree(dr, ink, { trunk, trunkTone = () => 0.5, branches = [], clumps, pale, ground }) {
+  for (const t of [].concat(trunk)) {
     dr.path(t, { fill: PAPER });
-    // Peeling bark: pale patches in a darker, cinnamon trunk.
-    dr.engrave(t, ink, (x, y) => (Math.sin(y * 0.16 + x * 0.05) > 0.55 ? 0.06 : 0.5), { circles: [-400, 100], r0: 420, r1: 660, a0: -0.3, a1: 0.3, sp: 2.6 });
+    dr.engrave(t, ink, trunkTone, VLINES);
     dr.outline(t, ink);
   }
-  dr.line("M50,188 L150,188", ink, 1.8);
+  for (const b of branches) dr.line(b, ink, 3);
+  for (const [cx, cy, r, shade = 0] of clumps) clump(dr, ink, cx, cy, r, { pale, shade });
+  dr.line(ground, ink, 1.8);
 }
 
-/** $10: the caldén: a short, leaning, forked trunk under a wide flat crown. */
+/** $1: the jacarandá: a wide, airy crown of blossom on a forked trunk. */
+export function jacaranda(dr, ink) {
+  tree(dr, ink, {
+    trunk: "M92,186 C94,166 96,148 92,128 L98,126 C102,144 104,166 108,186 Z",
+    branches: ["M94,130 C84,112 70,100 52,92", "M96,128 C98,108 96,90 92,72", "M100,130 C112,112 128,100 148,92", "M98,118 C110,100 120,84 126,70"],
+    clumps: [[60, 82, 24], [100, 56, 28], [140, 80, 24], [78, 104, 20, 0.1], [122, 104, 20, 0.1], [100, 92, 22, 0.05]],
+    // Blossom: pale speckles over the crown.
+    pale: (x, y) => Math.sin(x * 0.33) * Math.sin(y * 0.41) > 0.55,
+    ground: "M62,188 L138,188",
+  });
+}
+
+/** $2: the palo borracho: a swollen, thorny, bottle-shaped trunk and a crown held up on branches. */
+export function paloBorracho(dr, ink) {
+  tree(dr, ink, {
+    trunk: "M80,186 C64,164 64,136 80,114 C86,104 90,92 92,82 L108,82 C110,92 114,104 120,114 C136,136 136,164 120,186 Z",
+    trunkTone: (x) => 0.15 + 0.5 * clamp((x - 70) / 64) ** 2,
+    branches: ["M94,86 C86,72 74,62 60,56", "M100,84 C100,68 100,56 100,44", "M106,86 C114,72 126,62 140,56"],
+    clumps: [[58, 50, 20], [100, 36, 22], [142, 50, 20], [80, 62, 16, 0.1], [120, 62, 16, 0.1]],
+    ground: "M50,188 L150,188",
+  });
+  for (const [x, y] of [[80, 150], [92, 132], [110, 160], [118, 138], [100, 172], [88, 116], [112, 114]]) {
+    dr.path(`M${x - 2.5},${y + 2} L${x},${y - 4} L${x + 2.5},${y + 2} Z`, { fill: ink }); // thorns
+  }
+}
+
+/** $5: the arrayán: two smooth, twisting cinnamon trunks with pale patches, a dense crown. */
+export function arrayan(dr, ink) {
+  tree(dr, ink, {
+    trunk: [
+      "M74,186 C68,162 86,144 78,118 C74,104 80,88 88,76 L96,80 C90,92 86,104 90,118 C98,144 82,164 88,186 Z",
+      "M110,186 C116,160 104,140 112,114 C116,100 112,86 108,74 L118,72 C122,86 126,100 122,116 C116,140 128,162 124,186 Z",
+    ],
+    // Peeling bark: pale patches in a darker trunk.
+    trunkTone: (x, y) => (Math.sin(y * 0.16 + x * 0.05) > 0.55 ? 0.06 : 0.55),
+    clumps: [[70, 64, 22, 0.15], [104, 48, 24, 0.15], [136, 66, 22, 0.15], [90, 76, 18, 0.2], [120, 80, 18, 0.2]],
+    ground: "M50,188 L150,188",
+  });
+}
+
+/** $10: the caldén: a short, leaning, forked trunk under a wide, flat-topped crown. */
 export function calden(dr, ink) {
-  const trunk = "M88,186 C92,164 90,140 80,120 L62,98 L72,94 L90,112 L96,90 L106,90 L104,114 L128,96 L136,102 L112,124 C108,144 108,166 114,186 Z";
-  const c = "M14,86 C16,66 40,56 64,58 C80,46 120,46 136,58 C160,56 184,66 186,86 C176,96 150,98 128,96 C110,100 90,100 72,96 C50,98 24,96 14,86 Z";
-  tree(dr, ink, trunk, c, (x, y) => 0.35 + 0.45 * clamp((y - 50) / 50) ** 1.5);
-  dr.line("M44,188 L156,188", ink, 1.8);
+  tree(dr, ink, {
+    trunk: "M88,186 C92,166 90,146 82,128 L94,124 C100,142 104,164 112,186 Z",
+    branches: ["M86,130 C74,114 58,102 36,96", "M90,126 C96,108 98,92 96,76", "M92,128 C108,112 130,100 160,94"],
+    clumps: [[34, 86, 18], [66, 72, 22], [102, 66, 24], [138, 72, 22], [168, 86, 18], [84, 90, 16, 0.15], [124, 90, 16, 0.15]],
+    ground: "M40,188 L160,188",
+  });
 }
 
 // --- bills ----------------------------------------------------------------------------------------
