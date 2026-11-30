@@ -43,6 +43,7 @@ var _settings: Dictionary
 var _language := ""
 var _sheet: KitSheet
 var _fireworks: KitFireworks
+var _album: AlbumView
 
 var _ui: Control
 var _column: VBoxContainer
@@ -104,6 +105,11 @@ func new_game_button() -> Button:
 	return _new_game_button
 
 
+## The album while it's open, else null.
+func album() -> AlbumView:
+	return _album if is_instance_valid(_album) and not _album.is_queued_for_deletion() else null
+
+
 ## The win's show while it runs, else null.
 func fireworks() -> KitFireworks:
 	return _fireworks if is_instance_valid(_fireworks) else null
@@ -121,7 +127,7 @@ func layout_parts() -> Dictionary:
 
 ## One swipe (or key): the turn is applied, recorded and saved, then shown.
 func swipe(dir: Vector2i) -> void:
-	if state == null or state.over or _sheet != null:
+	if state == null or state.over or _sheet != null or album() != null:
 		return
 	var turn := state.move(dir)
 	if not turn.move.moved:
@@ -142,7 +148,7 @@ func swipe(dir: Vector2i) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _sheet != null or not event is InputEventKey or not event.pressed:
+	if _sheet != null or album() != null or not event is InputEventKey or not event.pressed:
 		return
 	var dir := Swipe.key_direction((event as InputEventKey).keycode)
 	if dir == Vector2i.ZERO:
@@ -299,6 +305,8 @@ func _layout() -> void:
 	var area := _safe_area()
 	if _sheet != null:
 		_sheet.area_rect = area
+	if album() != null:
+		_album.area_rect = area
 	var view := area.size
 	var column := minf(view.x, MAX_COLUMN)
 	var inner := column - PAD * 2
@@ -345,10 +353,13 @@ func _open_sheet() -> KitSheet:
 	return _sheet
 
 
-## Android back: closes the open sheet, else asks before leaving.
+## Android back: closes the open sheet, else the album, else asks before leaving.
 func _on_back() -> void:
 	if _sheet != null:
 		_sheet.close()
+		return
+	if album() != null:
+		_album.close()
 		return
 	var sheet := _open_sheet()
 	sheet.add_title(tr("KIT_LEAVE_TITLE") % tr("TITLE"))
@@ -369,7 +380,11 @@ func _show_card(tier: int) -> void:
 
 
 func _show_album() -> void:
-	pass
+	_album = AlbumView.new()
+	_album.area_rect = _safe_area()
+	_album.card_requested.connect(_show_card)
+	add_child(_album)
+	_album.show_progress(_progress.found)
 
 
 ## The $100 bill, the first time ever: fireworks over its card.
