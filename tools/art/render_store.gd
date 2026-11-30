@@ -61,8 +61,10 @@ func _opaque(image: Image) -> Image:
 	return image
 
 
-# The board's square in feature.svg (frame included), in its 1024×500 pixels.
-const FEATURE_BOARD := Rect2i(568, 30, 440, 440)
+## A game in progress for the feature graphic and the cover: tiers in board order, 0 = empty.
+const BOARD := [1, 0, 3, 5, 0, 2, 7, 9, 1, 4, 11, 13, 0, 2, 6, 14]
+const BOARD_COLOR := Color("#d1c1ab")
+const CELL_COLOR := Color("#e3d2ba")
 
 
 func _cover_view() -> SubViewport:
@@ -75,12 +77,7 @@ func _cover_view() -> SubViewport:
 	paper.color = PAPER
 	paper.size = view.size
 	view.add_child(paper)
-	var board := _svg("feature.svg", 1.0).get_region(FEATURE_BOARD)
-	board.resize(360, 360, Image.INTERPOLATE_LANCZOS)
-	var art := TextureRect.new()
-	art.texture = ImageTexture.create_from_image(board)
-	art.position = Vector2((630 - 360) / 2.0, 122)
-	view.add_child(art)
+	view.add_child(_board(Vector2((630 - 360) / 2.0, 122), 360))
 	var bold := FontVariation.new()
 	bold.base_font = ThemeDB.fallback_font
 	bold.variation_embolden = 0.9
@@ -106,6 +103,8 @@ func _feature(tagline: String) -> SubViewport:
 	var art := TextureRect.new()
 	art.texture = ImageTexture.create_from_image(_svg("feature.svg", 1.0))
 	view.add_child(art)
+	view.add_child(_board(Vector2(572, 34), 432))
+	view.add_child(_merge_hint(Vector2(62, 360)))
 	var bold := FontVariation.new()
 	bold.base_font = ThemeDB.fallback_font
 	bold.variation_embolden = 0.9
@@ -129,3 +128,45 @@ func _feature(tagline: String) -> SubViewport:
 			push_error("feature graphic: '%s' reaches x = %d, into the board" % [label.text, right])
 			_failed = true
 	return view
+
+
+## The board with pieces drawn by the game (values inside), side × side at origin.
+func _board(origin: Vector2, side: float) -> Control:
+	var board := ColorRect.new()
+	board.color = BOARD_COLOR
+	board.position = origin
+	board.size = Vector2(side, side)
+	var gap := side * 0.023
+	var cell := (side - gap * 5) / 4
+	for i in BOARD.size():
+		var at := Vector2(gap + (i % 4) * (cell + gap), gap + (i / 4) * (cell + gap))
+		var bg := ColorRect.new()
+		bg.color = CELL_COLOR
+		bg.position = at
+		bg.size = Vector2(cell, cell)
+		board.add_child(bg)
+		if BOARD[i]:
+			var piece := PieceView.new(BOARD[i])
+			piece.position = at + Vector2(cell, cell) * 0.06
+			piece.size = Vector2(cell, cell) * 0.88
+			board.add_child(piece)
+	return board
+
+
+## The rule at a glance: 5¢ + 5¢ → 10¢.
+func _merge_hint(origin: Vector2) -> Control:
+	var row := HBoxContainer.new()
+	row.position = origin
+	row.add_theme_constant_override("separation", 14)
+	for part: Variant in [1, "+", 1, "→", 2]:
+		if part is int:
+			var piece := PieceView.new(part)
+			piece.custom_minimum_size = Vector2(88, 88)
+			row.add_child(piece)
+		else:
+			var sign := Label.new()
+			sign.text = part
+			sign.add_theme_font_size_override("font_size", 48)
+			sign.add_theme_color_override("font_color", LINE)
+			row.add_child(sign)
+	return row
