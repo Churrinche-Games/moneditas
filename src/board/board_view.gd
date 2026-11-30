@@ -212,5 +212,5 @@ func _draw_label(r: Rect2, tier: int, ink: Color) -> void:
 	if Pieces.is_bill(tier):
 		at = Vector2(r.end.x - w - r.size.y * 0.14, r.end.y - r.size.y * 0.16)
 	else:
-		at = Vector2(r.get_center().x - w / 2.0, r.position.y + r.size.y * 0.82)
+		at = Vector2(r.get_center().x - w / 2.0, r.position.y + r.size.y * 0.88)
 	draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, ink)

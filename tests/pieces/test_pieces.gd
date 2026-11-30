@@ -73,3 +73,11 @@ func test_every_piece_has_its_texts_in_both_languages() -> void:
 			for key in [Pieces.name_key(t), Pieces.motif_key(t), Pieces.card_key(t)]:
 				assert_ne(String(TranslationServer.translate(key)), key, "%s in %s" % [key, lang])
 	TranslationServer.set_locale("en")
+
+
+func test_textures_stay_loaded_between_calls() -> void:
+	var first := Pieces.texture(1, true)
+	var rid := first.get_rid()
+	first = null
+	assert_same(Pieces.texture(1, true), Pieces.texture(1, true))
+	assert_eq(Pieces.texture(1, true).get_rid(), rid)

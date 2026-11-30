@@ -45,26 +45,29 @@ const _CENTS: Array[int] = [
 	1000000,
 	2000000
 ]
-## One ink per piece (placeholders until the art checkpoint).
+## One ink per piece (matches tools/art/pieces.mjs): metal-like for the 1992 coins, the tree's colour
+## for the tree coins, the bill's colour for the bills.
 const _INKS: Array[Color] = [
-	Color("#8a5a2b"),
-	Color("#8a5a2b"),
-	Color("#8c7a2e"),
-	Color("#8c7a2e"),
-	Color("#6b6f73"),
-	Color("#6b6f73"),
-	Color("#6b6f73"),
-	Color("#6b6f73"),
-	Color("#93683c"),
-	Color("#4f4f55"),
-	Color("#7a4a7a"),
-	Color("#3f6b8f"),
-	Color("#b07d1c"),
-	Color("#9c4a2c"),
-	Color("#4a6b45"),
-	Color("#2f5a7a"),
-	Color("#6a3a3a")
+	Color("#a35f2c"),
+	Color("#8a7424"),
+	Color("#5f6a70"),
+	Color("#7a5a1e"),
+	Color("#4a5aa0"),
+	Color("#a8477a"),
+	Color("#a0522d"),
+	Color("#5a6b2e"),
+	Color("#9c3b2e"),
+	Color("#4f5a66"),
+	Color("#6a3f86"),
+	Color("#2a6a6e"),
+	Color("#3d7a45"),
+	Color("#b5532a"),
+	Color("#8a4a62"),
+	Color("#2f5f8f"),
+	Color("#6b4a2a")
 ]
+
+static var _textures := {}
 
 
 static func value_cents(tier: int) -> int:
@@ -93,10 +96,13 @@ static func art_path(tier: int, full: bool) -> String:
 	return "res://src/pieces/art/%s-%s.svg" % [id(tier), "full" if full else "simple"]
 
 
-## The piece's drawing, or null while its art doesn't exist yet.
+## The piece's drawing, or null while its art doesn't exist yet. Kept loaded once asked for: a
+## texture loaded inside a _draw() and dropped right after is freed before the frame renders.
 static func texture(tier: int, full: bool) -> Texture2D:
 	var path := art_path(tier, full)
-	return load(path) if ResourceLoader.exists(path) else null
+	if not _textures.has(path):
+		_textures[path] = load(path) if ResourceLoader.exists(path) else null
+	return _textures[path]
 
 
 static func name_key(tier: int) -> String:

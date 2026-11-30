@@ -1,0 +1,348 @@
+// The new motifs for Moneditas' pieces, in the Churrinche engraving style (one ink, on paper).
+// Frame: x 0..200, y 0..200, subject centred. Deliberately simplified: one subject each, no
+// portraits, nothing copied from a real coin's or bill's layout.
+import { PAPER, clamp, ell } from "../../addons/churrinche_kit/art/engraving.mjs";
+
+const PI = Math.PI;
+/** Nearly straight horizontal lines over the whole frame. */
+const HLINES = { circles: [100, -500], r0: 500, r1: 720, a0: PI / 2 - 0.26, a1: PI / 2 + 0.26, sp: 2.6 };
+/** Concentric rings around a point. */
+const RINGS = (cx, cy, r1) => ({ circles: [cx, cy], r0: 2, r1, a0: 0, a1: PI * 2, sp: 2.6 });
+
+/** A closed path through points from f(t), t in 0..1. */
+function loop(n, f) {
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const [x, y] = f(i / n);
+    pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+  return `M${pts.join("L")}Z`;
+}
+
+const rect = (x, y, w, h) => `M${x},${y} L${x + w},${y} L${x + w},${y + h} L${x},${y + h} Z`;
+/** A doorway or arch: a rectangle with a round top. */
+const arch = (x, y, w, h) => {
+  const r = w / 2;
+  return `M${x},${y + h} L${x},${y + r} C${x},${y + r * 0.45} ${x + r * 0.45},${y} ${x + r},${y} C${x + r * 1.55},${y} ${x + w},${y + r * 0.45} ${x + w},${y + r} L${x + w},${y + h} Z`;
+};
+/** A pointed leaf from (x, y) towards angle a. */
+function leaf(x, y, a, len, w) {
+  const c = Math.cos(a), s = Math.sin(a), nx = -s, ny = c;
+  const tx = x + c * len, ty = y + s * len;
+  const m1x = x + c * len * 0.5 + nx * w, m1y = y + s * len * 0.5 + ny * w;
+  const m2x = x + c * len * 0.5 - nx * w, m2y = y + s * len * 0.5 - ny * w;
+  return `M${x.toFixed(1)},${y.toFixed(1)} Q${m1x.toFixed(1)},${m1y.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)} Q${m2x.toFixed(1)},${m2y.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)} Z`;
+}
+/** A bumpy, cloud-like crown. */
+const crown = (cx, cy, rx, ry, bumps, depth = 0.08) =>
+  loop(160, (t) => {
+    const a = t * PI * 2;
+    const r = 1 + depth * Math.abs(Math.sin(a * bumps));
+    return [cx + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r];
+  });
+
+// --- coins ----------------------------------------------------------------------------------------
+
+/** 5¢: the Sol de Mayo, a sun with a face and alternating straight and wavy rays. */
+export function sol(dr, ink) {
+  const cx = 100, cy = 100, R = 36;
+  for (let k = 0; k < 16; k++) {
+    const a = (k / 16) * PI * 2 - PI / 2;
+    const c = Math.cos(a), s = Math.sin(a), nx = -s, ny = c;
+    if (k % 2 === 0) {
+      const b = 5.5, r0 = R + 4, r1 = 86;
+      dr.path(`M${(cx + c * r0 + nx * b).toFixed(1)},${(cy + s * r0 + ny * b).toFixed(1)} L${(cx + c * r1).toFixed(1)},${(cy + s * r1).toFixed(1)} L${(cx + c * r0 - nx * b).toFixed(1)},${(cy + s * r0 - ny * b).toFixed(1)} Z`, { fill: ink });
+    } else {
+      const pts = [];
+      for (let i = 0; i <= 12; i++) {
+        const r = R + 6 + (i / 12) * 36, w = Math.sin((i / 12) * PI * 3) * 4;
+        pts.push(`${(cx + c * r + nx * w).toFixed(1)},${(cy + s * r + ny * w).toFixed(1)}`);
+      }
+      dr.line(`M${pts.join(" L")}`, ink, 2.4);
+    }
+  }
+  const face = loop(120, (t) => [cx + Math.cos(t * PI * 2) * R, cy + Math.sin(t * PI * 2) * R]);
+  dr.path(face, { fill: PAPER });
+  dr.engrave(face, ink, (x, y) => {
+    const d = Math.hypot(x - cx, y - cy) / R;
+    return 0.1 + 0.55 * d ** 4;
+  }, RINGS(cx, cy, R));
+  dr.outline(face, ink);
+  dr.ellipse(cx - 12, cy - 6, 3.4 * dr.L.ey, 4 * dr.L.ey, { fill: ink });
+  dr.ellipse(cx + 12, cy - 6, 3.4 * dr.L.ey, 4 * dr.L.ey, { fill: ink });
+  dr.line(`M${cx - 18},${cy - 15} C${cx - 14},${cy - 18} ${cx - 9},${cy - 18} ${cx - 6},${cy - 15} M${cx + 6},${cy - 15} C${cx + 9},${cy - 18} ${cx + 14},${cy - 18} ${cx + 18},${cy - 15}`, ink, 1.4);
+  dr.line(`M${cx},${cy - 4} L${cx - 3},${cy + 6} L${cx + 2},${cy + 7}`, ink, 1.4);
+  dr.line(`M${cx - 11},${cy + 14} C${cx - 5},${cy + 20} ${cx + 5},${cy + 20} ${cx + 11},${cy + 14}`, ink, 1.8);
+}
+
+/** 10¢: the coat of arms, simplified: an oval, the pike and cap, clasped hands, a rising sun, laurels. */
+export function escudo(dr, ink) {
+  const cx = 100, cy = 106, rx = 40, ry = 52;
+  // Laurels.
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 9; i++) {
+      const t = i / 8;
+      const a = PI / 2 + side * (0.25 + t * 2.1);
+      const x = cx + Math.cos(a) * (rx + 14), y = cy + 6 + Math.sin(a) * (ry + 12);
+      const tang = a + side * PI / 2;
+      dr.path(leaf(x, y, tang - side * 0.5, 15, 4.2), { fill: PAPER, stroke: ink, "stroke-width": 1.3 * dr.L.ln });
+    }
+  }
+  // Rising sun on top.
+  for (let k = 0; k < 9; k++) {
+    const a = PI + (k / 8) * PI;
+    dr.line(`M${(cx + Math.cos(a) * 16).toFixed(1)},${(cy - ry - 2 + Math.sin(a) * 16).toFixed(1)} L${(cx + Math.cos(a) * 26).toFixed(1)},${(cy - ry - 2 + Math.sin(a) * 26).toFixed(1)}`, ink, 1.8);
+  }
+  dr.path(`M${cx - 12},${cy - ry - 2} A12,12 0 0 1 ${cx + 12},${cy - ry - 2} Z`, { fill: PAPER, stroke: ink, "stroke-width": 1.6 * dr.L.ln });
+  const oval = loop(120, (t) => [cx + Math.cos(t * PI * 2) * rx, cy + Math.sin(t * PI * 2) * ry]);
+  dr.path(oval, { fill: PAPER });
+  // The upper half is the blue field: engraved; the lower half stays paper.
+  dr.engrave(oval, ink, (x, y) => (y < cy ? 0.6 : 0), HLINES);
+  dr.outline(oval, ink);
+  dr.line(`M${cx - rx},${cy} L${cx + rx},${cy}`, ink, 1.4);
+  // The pike with the cap.
+  dr.line(`M${cx},${cy + ry - 8} L${cx},${cy - 30}`, ink, 2.4);
+  const cap = `M${cx - 9},${cy - 28} C${cx - 10},${cy - 40} ${cx - 2},${cy - 46} ${cx + 8},${cy - 42} C${cx + 4},${cy - 40} ${cx + 8},${cy - 34} ${cx + 9},${cy - 28} Z`;
+  dr.path(cap, { fill: ink });
+  // Two clasped hands across the middle.
+  const hands = `M${cx - 32},${cy + 8} C${cx - 18},${cy + 2} ${cx - 8},${cy + 2} ${cx},${cy + 6} C${cx + 8},${cy + 2} ${cx + 18},${cy + 2} ${cx + 32},${cy + 8} L${cx + 32},${cy + 20} C${cx + 18},${cy + 22} ${cx + 8},${cy + 22} ${cx},${cy + 18} C${cx - 8},${cy + 22} ${cx - 18},${cy + 22} ${cx - 32},${cy + 20} Z`;
+  dr.path(hands, { fill: PAPER, stroke: ink, "stroke-width": 1.6 * dr.L.ln, "stroke-linejoin": "round" });
+  dr.line(`M${cx - 6},${cy + 8} L${cx - 6},${cy + 16} M${cx - 1},${cy + 8} L${cx - 1},${cy + 17} M${cx + 4},${cy + 8} L${cx + 4},${cy + 16}`, ink, 1.1);
+}
+
+/** 25¢: the Cabildo: two floors of arches and the central tower. */
+export function cabildo(dr, ink) {
+  const body = rect(18, 104, 164, 60);
+  const tower = `M86,104 L86,62 L114,62 L114,104 Z`;
+  const dome = `M84,62 C84,46 116,46 116,62 Z`;
+  const arches = [];
+  for (let i = 0; i < 5; i++) {
+    const x = 26 + i * 32;
+    if (i !== 2) arches.push(arch(x, 140, 20, 24), arch(x, 112, 20, 20));
+  }
+  arches.push(arch(92, 136, 16, 28), arch(93, 72, 14, 22));
+  const isArch = (x, y) => arches.some((a) => dr.inside(a, x, y));
+  for (const part of [body, tower]) {
+    dr.path(part, { fill: PAPER });
+    dr.engrave(part, ink, (x, y) => (isArch(x, y) ? 0.88 : y < 110 && part === body ? 0.35 : 0.08), HLINES);
+  }
+  dr.path(dome, { fill: PAPER });
+  dr.engrave(dome, ink, (x) => 0.2 + 0.5 * clamp((x - 84) / 32) ** 2, HLINES);
+  for (const a of arches) dr.outline(a, ink, 1.3);
+  dr.outline(body, ink);
+  dr.outline(tower, ink);
+  dr.outline(dome, ink);
+  dr.line("M14,104 L186,104 M14,136 L186,136 M82,62 L118,62", ink, 2.2);
+  dr.line("M100,46 L100,34 M95,39 L105,39", ink, 1.6);
+  dr.line("M6,166 L194,166", ink, 1.8);
+}
+
+/** 50¢: the Casa de Tucumán: a white wall, the baroque portal with twisted columns, barred windows. */
+export function casaTucuman(dr, ink) {
+  const wall = rect(14, 96, 172, 70);
+  const door = arch(86, 116, 28, 50);
+  const windows = [rect(32, 112, 26, 34), rect(142, 112, 26, 34)];
+  dr.path(wall, { fill: PAPER });
+  dr.engrave(wall, ink, (x, y) => {
+    if (dr.inside(door, x, y)) return 0.9;
+    if (windows.some((w) => dr.inside(w, x, y))) return 0.75;
+    return y > 156 ? 0.3 : 0.05;
+  }, HLINES);
+  dr.outline(wall, ink);
+  // The portal: two twisted columns and a curling pediment.
+  for (const x of [76, 124]) {
+    const zig = [];
+    for (let y = 166; y >= 108; y -= 4) zig.push(`${x + ((y / 4) % 2 ? -3 : 3)},${y}`);
+    dr.line(`M${zig.join(" L")}`, ink, 1.6);
+    dr.line(`M${x - 5},166 L${x + 5},166 M${x - 5},108 L${x + 5},108`, ink, 1.8);
+  }
+  const ped = "M70,106 C70,92 82,84 92,86 C88,74 112,74 108,86 C118,84 130,92 130,106 Z";
+  dr.path(ped, { fill: PAPER });
+  dr.engrave(ped, ink, () => 0.3, HLINES);
+  dr.outline(ped, ink, 1.6);
+  dr.outline(door, ink, 1.6);
+  for (const w of windows) dr.outline(w, ink, 1.6);
+  dr.line("M37,112 L37,146 M42,112 L42,146 M47,112 L47,146 M52,112 L52,146 M147,112 L147,146 M152,112 L152,146 M157,112 L157,146 M162,112 L162,146", ink, 1.2);
+  dr.line("M10,96 L190,96", ink, 2.4);
+  dr.line("M6,168 L194,168", ink, 1.8);
+}
+
+/** A tree: a crown over a trunk, both engraved. */
+function tree(dr, ink, trunk, crownPath, crownTone, trunkTone = () => 0.5) {
+  dr.path(trunk, { fill: PAPER });
+  dr.engrave(trunk, ink, trunkTone, { circles: [-400, 100], r0: 420, r1: 660, a0: -0.3, a1: 0.3, sp: 2.6 });
+  dr.outline(trunk, ink);
+  dr.path(crownPath, { fill: PAPER });
+  dr.engrave(crownPath, ink, crownTone, HLINES);
+  dr.outline(crownPath, ink);
+}
+
+/** $1: the jacarandá: a wide, airy crown in blossom on a forked trunk. */
+export function jacaranda(dr, ink) {
+  const trunk = "M92,186 C94,160 96,140 90,118 L80,100 L88,98 L98,114 L104,96 L112,98 L106,120 C104,140 106,162 110,186 Z";
+  const c = crown(100, 74, 78, 42, 9, 0.1);
+  tree(dr, ink, trunk, c, (x, y) => {
+    const f = clamp(ell(x, y, 100, 66, 78, 42));
+    // Clusters of blossom stay pale; shade under the crown.
+    const blossom = Math.sin(x * 0.21) * Math.sin(y * 0.27) > 0.35;
+    return blossom ? 0.08 : 0.3 + 0.55 * f ** 2 + (y > 90 ? 0.15 : 0);
+  });
+  dr.line("M60,188 L140,188", ink, 1.8);
+}
+
+/** $2: the palo borracho: a bottle-shaped, thorny trunk under a spreading crown. */
+export function paloBorracho(dr, ink) {
+  const trunk = "M80,186 C64,160 64,130 82,106 C88,96 92,84 92,72 L108,72 C108,84 112,96 118,106 C136,130 136,160 120,186 Z";
+  const c = crown(100, 56, 70, 30, 7, 0.12);
+  tree(dr, ink, trunk, c, (x, y) => {
+    const f = clamp(ell(x, y, 100, 50, 70, 30));
+    return 0.35 + 0.5 * f ** 2 + (y > 66 ? 0.12 : 0);
+  }, (x) => 0.18 + 0.5 * clamp((x - 70) / 64) ** 2);
+  for (const [x, y] of [[80, 150], [92, 132], [110, 160], [118, 138], [100, 172], [86, 118], [112, 114]]) {
+    dr.path(`M${x - 2.5},${y + 2} L${x},${y - 4} L${x + 2.5},${y + 2} Z`, { fill: ink });
+  }
+  dr.line("M50,188 L150,188", ink, 1.8);
+}
+
+/** $5: the arrayán: smooth, twisting cinnamon trunks with pale patches, a small dense crown. */
+export function arrayan(dr, ink) {
+  const trunks = [
+    "M70,186 C64,160 82,140 74,112 C70,96 76,80 84,70 L92,74 C86,86 82,100 86,114 C94,140 78,162 84,186 Z",
+    "M98,186 C104,158 92,136 100,108 C104,92 100,78 98,66 L108,66 C110,80 114,94 110,110 C104,136 116,160 112,186 Z",
+    "M124,186 C120,162 134,144 126,118 C122,104 118,90 116,78 L124,76 C128,90 134,104 136,118 C142,146 130,164 138,186 Z",
+  ];
+  const c = crown(100, 52, 64, 30, 11, 0.1);
+  dr.path(c, { fill: PAPER });
+  dr.engrave(c, ink, (x, y) => 0.55 + 0.35 * clamp(ell(x, y, 100, 48, 64, 30)) ** 2, HLINES);
+  dr.outline(c, ink);
+  for (const t of trunks) {
+    dr.path(t, { fill: PAPER });
+    // Peeling bark: pale patches in a darker, cinnamon trunk.
+    dr.engrave(t, ink, (x, y) => (Math.sin(y * 0.16 + x * 0.05) > 0.55 ? 0.06 : 0.5), { circles: [-400, 100], r0: 420, r1: 660, a0: -0.3, a1: 0.3, sp: 2.6 });
+    dr.outline(t, ink);
+  }
+  dr.line("M50,188 L150,188", ink, 1.8);
+}
+
+/** $10: the caldén: a short, leaning, forked trunk under a wide flat crown. */
+export function calden(dr, ink) {
+  const trunk = "M88,186 C92,164 90,140 80,120 L62,98 L72,94 L90,112 L96,90 L106,90 L104,114 L128,96 L136,102 L112,124 C108,144 108,166 114,186 Z";
+  const c = "M14,86 C16,66 40,56 64,58 C80,46 120,46 136,58 C160,56 184,66 186,86 C176,96 150,98 128,96 C110,100 90,100 72,96 C50,98 24,96 14,86 Z";
+  tree(dr, ink, trunk, c, (x, y) => 0.35 + 0.45 * clamp((y - 50) / 50) ** 1.5);
+  dr.line("M44,188 L156,188", ink, 1.8);
+}
+
+// --- bills ----------------------------------------------------------------------------------------
+
+/** $100: a young taruca (a fawn of the Andean deer): big ears, the dark Y on its face. */
+export function taruca(dr, ink) {
+  const sil =
+    "M40,112 C40,96 56,90 78,90 C100,90 114,92 124,96 C128,86 132,76 138,70 C136,60 140,52 148,50 " +
+    "C152,50 158,52 162,56 C168,60 174,66 178,72 C180,78 176,82 170,82 C162,82 156,82 152,86 " +
+    "C148,98 146,108 142,118 C138,134 128,140 112,142 C90,144 66,144 52,138 C44,132 40,124 40,112 Z";
+  const EARS = [
+    "M146,56 C136,44 128,34 130,28 C138,28 148,40 152,52 Z",
+    "M156,54 C158,40 164,32 172,30 C172,38 166,50 160,58 Z",
+  ];
+  const legs = ["M56,136 L54,170 L56,204", "M70,140 L70,172 L72,204", "M118,138 L120,170 L118,204", "M130,132 L134,168 L132,202"];
+  for (const leg of legs) dr.line(leg, ink, 3);
+  dr.line("M52,204 L60,204 M68,205 L76,205 M114,205 L122,205 M128,203 L136,203", ink, 2.4);
+  for (const e of EARS) {
+    dr.path(e, { fill: PAPER });
+    dr.engrave(e, ink, () => 0.5, { circles: [140, 120], r0: 60, r1: 110, a0: -PI, a1: 0, sp: 2.6 });
+    dr.outline(e, ink, 1.6);
+  }
+  dr.path(sil, { fill: PAPER });
+  dr.engrave(sil, ink, (x, y) => {
+    if (Math.hypot(x - 158, y - 64) < 7) return 0;
+    if (y > 120 && x < 132) return 0.06; // pale belly
+    if (x > 136 && x < 150 && y > 80 && y < 112) return 0.06; // pale throat
+    const f = clamp(ell(x, y, 92, 106, 60, 44));
+    return 0.55 + 0.35 * f ** 3;
+  }, { circles: [92, -160], r0: 190, r1: 360, a0: PI / 2 - 0.7, a1: PI / 2 + 0.7, sp: 2.6 });
+  dr.outline(sil, ink);
+  dr.line("M152,62 L160,72 L168,64 M160,72 L172,78", ink, 2.2); // the dark Y on the face
+  dr.line("M40,104 C34,104 32,110 36,114", ink, 2); // short tail
+  dr.circle(176, 76, 1.8, { fill: ink });
+  dr.eye(158, 62, 4, ink);
+}
+
+/** $2000: the Instituto Malbrán: a classical front with a columned portico and pediment. */
+export function malbran(dr, ink) {
+  const body = rect(14, 96, 172, 62);
+  const ped = "M62,98 L100,70 L138,98 Z";
+  const windows = [];
+  for (const x of [24, 44, 140, 160]) windows.push(rect(x, 108, 12, 16), rect(x, 134, 12, 16));
+  const cols = [72, 88, 104, 120].map((x) => rect(x, 100, 8, 56));
+  dr.path(body, { fill: PAPER });
+  dr.engrave(body, ink, (x, y) => {
+    if (windows.some((w) => dr.inside(w, x, y))) return 0.8;
+    if (cols.some((c) => dr.inside(c, x, y))) return 0.05;
+    if (x > 66 && x < 134) return 0.72; // shade behind the columns
+    return 0.1;
+  }, HLINES);
+  dr.outline(body, ink);
+  for (const c of cols) dr.outline(c, ink, 1.4);
+  for (const w of windows) dr.outline(w, ink, 1.2);
+  dr.path(ped, { fill: PAPER });
+  dr.engrave(ped, ink, () => 0.32, HLINES);
+  dr.outline(ped, ink);
+  dr.line("M58,98 L142,98 M10,96 L62,96 M138,96 L190,96", ink, 2.4);
+  dr.line("M8,160 L192,160 M4,166 L196,166", ink, 1.8);
+  dr.line("M100,70 L100,58 M100,58 L112,62 L100,66", ink, 1.4);
+}
+
+/** $10000: the flag, raised by the river: three bands (the middle one paper) and its sun. */
+export function bandera(dr, ink) {
+  const wave = (x, k) => Math.sin((x - 62) * 0.06 + k) * 5;
+  const band = (y0, y1) => {
+    const top = [], bot = [];
+    for (let x = 62; x <= 176; x += 4) {
+      top.push(`${x},${(y0 + wave(x, 0)).toFixed(1)}`);
+      bot.push(`${x},${(y1 + wave(x, 0)).toFixed(1)}`);
+    }
+    return `M${top.join(" L")} L${bot.reverse().join(" L")} Z`;
+  };
+  const bands = [band(30, 54), band(54, 78), band(78, 102)];
+  dr.line("M60,190 L60,22", ink, 3.2);
+  dr.circle(60, 20, 4, { fill: ink });
+  bands.forEach((b, i) => {
+    dr.path(b, { fill: PAPER });
+    if (i !== 1) dr.engrave(b, ink, (x) => 0.5 + 0.2 * Math.sin((x - 62) * 0.06 - 1), HLINES);
+    dr.outline(b, ink, 1.6);
+  });
+  const sx = 119, sy = 66 + wave(119, 0);
+  for (let k = 0; k < 12; k++) {
+    const a = (k / 12) * PI * 2;
+    dr.line(`M${(sx + Math.cos(a) * 6).toFixed(1)},${(sy + Math.sin(a) * 6).toFixed(1)} L${(sx + Math.cos(a) * 10).toFixed(1)},${(sy + Math.sin(a) * 10).toFixed(1)}`, ink, 1.2);
+  }
+  dr.circle(sx, sy, 5, { fill: PAPER, stroke: ink, "stroke-width": 1.4 * dr.L.ln });
+  // The river bank and the water.
+  dr.line("M14,170 C40,164 70,166 100,170 C130,174 160,172 188,166", ink, 1.8);
+  dr.line("M20,182 C40,178 60,178 80,182 C100,186 120,186 140,182 C156,178 172,178 186,180", ink, 1.4);
+  dr.line("M34,194 C54,190 74,190 94,194 M110,194 C130,190 150,190 170,194", ink, 1.2);
+}
+
+/** $20000: Alberdi's birthplace: a small colonial house with a tiled roof, door and barred windows. */
+export function casaAlberdi(dr, ink) {
+  const wall = rect(28, 100, 144, 66);
+  const roof = "M18,102 L40,78 L160,78 L182,102 Z";
+  const door = arch(88, 118, 24, 48);
+  const windows = [rect(44, 114, 24, 28), rect(132, 114, 24, 28)];
+  dr.path(roof, { fill: PAPER });
+  // Tiles: rows of short vertical strokes.
+  dr.engrave(roof, ink, (x, y) => (Math.sin(x * 0.9) > 0.2 ? 0.75 : 0.25) * (y > 96 ? 1.2 : 1), HLINES);
+  dr.outline(roof, ink);
+  dr.path(wall, { fill: PAPER });
+  dr.engrave(wall, ink, (x, y) => {
+    if (dr.inside(door, x, y)) return 0.88;
+    if (windows.some((w) => dr.inside(w, x, y))) return 0.75;
+    return x > 160 ? 0.35 : 0.05; // the wall's shaded corner
+  }, HLINES);
+  dr.outline(wall, ink);
+  dr.outline(door, ink, 1.6);
+  for (const w of windows) dr.outline(w, ink, 1.6);
+  dr.line("M50,114 L50,142 M56,114 L56,142 M62,114 L62,142 M138,114 L138,142 M144,114 L144,142 M150,114 L150,142", ink, 1.2);
+  dr.line("M84,166 L116,166 L118,172 L82,172 Z", ink, 1.4);
+  dr.line("M8,174 L192,174", ink, 1.8);
+}
