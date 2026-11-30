@@ -87,3 +87,13 @@ static func label(tier: int) -> String:
 
 static func ink(tier: int) -> Color:
 	return _INKS[tier - 1]
+
+
+static func art_path(tier: int, full: bool) -> String:
+	return "res://src/pieces/art/%s-%s.svg" % [id(tier), "full" if full else "simple"]
+
+
+## The piece's drawing, or null while its art doesn't exist yet.
+static func texture(tier: int, full: bool) -> Texture2D:
+	var path := art_path(tier, full)
+	return load(path) if ResourceLoader.exists(path) else null
