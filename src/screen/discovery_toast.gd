@@ -9,6 +9,8 @@ const SHOW_TIME := 3.0
 
 var _queue: Array[int] = []
 var _time := 0.0
+## A tap counts once: Android sends both a touch and an emulated mouse click for it.
+var _pressing := false
 var _image: PieceView
 var _title: Label
 var _name: Label
@@ -62,15 +64,22 @@ func _process(delta: float) -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
-	var released: bool = (
-		(event is InputEventMouseButton and not event.pressed)
-		or (event is InputEventScreenTouch and not event.pressed)
+	var is_tap: bool = (
+		event is InputEventScreenTouch
+		or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT)
 	)
-	if released and not _queue.is_empty():
-		var tier := _queue[0]
-		_next()
-		pressed.emit(tier)
-		accept_event()
+	if not is_tap:
+		return
+	if event.pressed:
+		_pressing = true
+		return
+	if not _pressing or _queue.is_empty():
+		return
+	_pressing = false
+	var tier := _queue[0]
+	_next()
+	pressed.emit(tier)
+	accept_event()
 
 
 func _next() -> void:
