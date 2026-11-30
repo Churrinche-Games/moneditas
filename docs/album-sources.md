@@ -10,14 +10,17 @@ year (kiosk prices such as an alfajor or a coffee have no reliable source by yea
 the CABA minimum fare from November 2026, **$956.38**. Fares that no source states for that exact
 month are softened in the text ("arriba de $10"), as Juan asked.
 
+**Brands** (2026-11-30): cards name the thing, never the brand ("un chicle de globo", not the
+brand name), and the art never shows a logo.
+
 ## The pieces
 
 | Piece | Design that circulated | Out | Then | Source |
 |---|---|---|---|---|
-| 5¢ | Sol de Mayo | 1992 | Milk 44¢ a litre | [Noticias NQN, 2022-02-02](https://www.noticiasnqn.com.ar/noticias/2022/02/02/254189-el-billete-de-100-cumple-30-aos-qu-se-poda-comprar-en-1992-y-para-cunto-alcanza-ahora) (prices of early 1992); design: [Numista](https://en.numista.com/2214) |
-| 10¢ | Escudo nacional | 1992 | Flour 33¢ a kilo | same article; design: [Foronum](https://en.foronum.com/coins-catalog/argentina/n-41-10-centavos/1992) |
+| 5¢ | Sol de Mayo | 1992 | A bubble-gum chew, 5¢ through the 1990s (personal testimony; Juan remembers the same) | [Blog de MaRi0x](https://marioxblog.tripod.com/blog/index.blog/552345/bazooka-eran-los-de-antes/); milk 44¢ a litre: [Noticias NQN, 2022-02-02](https://www.noticiasnqn.com.ar/noticias/2022/02/02/254189-el-billete-de-100-cumple-30-aos-qu-se-poda-comprar-en-1992-y-para-cunto-alcanza-ahora) (prices of early 1992); design: [Numista](https://en.numista.com/2214) |
+| 10¢ | Escudo nacional | 1992 | A filled chewing gum, 10¢ (same blog; Juan remembers the same) | [Blog de MaRi0x](https://marioxblog.tripod.com/blog/index.blog/552345/bazooka-eran-los-de-antes/); design: [Foronum](https://en.foronum.com/coins-catalog/argentina/n-41-10-centavos/1992) |
 | 25¢ | Cabildo de Buenos Aires | 1992 (BCRA: issued 1992-01-01) | Milk 44¢ | same article; [BCRA](https://www.bcra.gob.ar/en/moneda-de-25-centavos) |
-| 50¢ | Casa de Tucumán | 1992 | Milk 44¢ | same article; [Ucoin](https://en.ucoin.net/coin/argentina-50-centavos-1992-2010/?tid=10074) |
+| 50¢ | Casa de Tucumán | 1992 | A chocolate surprise egg, $1 during convertibility | [El Nueve, 2018-08-20](https://www.elnueve.com/contenidos/estos-son-los-juguetes-que-traian-los-huevos-kinder-cuando-costaban-1_20180820/); [Ucoin](https://en.ucoin.net/coin/argentina-50-centavos-1992-2010/?tid=10074) |
 | $1 | Jacarandá (Árboles) | 2017 (issued 2017-12-22) | Bus $6 | [BCRA](https://www.bcra.gob.ar/moneda-de-1-2017/); fare: [Diario de Cuyo, 2018-01-03](https://www.diariodecuyo.com.ar/noticias/gobierno-no-descarta-otros-aumentos-en-el-transporte-despues-de-junio-290428.html) ($6 for almost two years) |
 | $2 | Palo borracho | 2018 (December) | Bus above $10 ($10 from June 2018; $13 by the end of the year, date not stated) | [Diario de Cuyo, 2018-12-19](https://www.diariodecuyo.com.ar/noticias/asi-son-las-monedas-de-2-y-10-pesos-360588.html); fare: [Chequeado](https://chequeado.com/el-explicador/cuanto-costara-el-boleto-de-colectivo-en-2019/) ($13 before the 2019 rises) |
 | $5 | Arrayán | 2017 (presented 2017-12-22) | Bus $6 | [Diario de Cuyo, 2017-12-22](https://www.diariodecuyo.com.ar/noticias/el-central-pone-en-circulacion-las-nuevas-monedas-de-1-y-5-pesos-412070.html) |
@@ -40,10 +43,10 @@ Three cards get a "Hoy" line: 50¢, $500 and $20000.
 
 | Piece | Español | English |
 |---|---|---|
-| 5¢ | Salió en 1992. Con nueve de estas pagabas un litro de leche (44 centavos). | Out in 1992. Nine of these paid for a litre of milk (44 centavos). |
-| 10¢ | Salió en 1992. Con cuatro te llevabas un kilo de harina (33 centavos) y te sobraba vuelto. | Out in 1992. Four of these bought a kilo of flour (33 centavos), with change. |
+| 5¢ | Salió en 1992. Con una de estas te comprabas un chicle de globo. | Out in 1992. One of these bought a bubble-gum chew. |
+| 10¢ | Salió en 1992. Alcanzaba para un chicle relleno. | Out in 1992. Enough for a filled chewing gum. |
 | 25¢ | Salió en 1992. Dos de estas: un litro de leche (44 centavos) y 6 de vuelto. | Out in 1992. Two of these: a litre of milk (44 centavos) and 6 back. |
-| 50¢ | Salió en 1992. Un litro de leche costaba 44 centavos: te daban vuelto. Hoy: no sirve ni de vuelto. | Out in 1992. A litre of milk was 44 centavos: you got change. Today: not even worth giving as change. |
+| 50¢ | Salió en 1992. Con dos de estas te llevabas un huevito de chocolate con sorpresa. Hoy: no sirve ni de vuelto. | Out in 1992. Two of these got you a chocolate surprise egg. Today: not even worth giving as change. |
 | $1 | Salió en 2017. El colectivo costaba $6: con seis de estas viajabas. | Out in 2017. The bus was $6: six of these got you a ride. |
 | $2 | Salió en 2018, con el colectivo arriba de $10: hacían falta más de cinco. | Out in 2018, with the bus above $10: you needed more than five. |
 | $5 | Salió en 2017. Casi un boleto de colectivo ($6). | Out in 2017. Almost a bus ticket ($6). |

@@ -1,4 +1,4 @@
-// Bichoku's animals reused on Moneditas' bills: guanaco ($20), cóndor ($50), ballena ($200),
+// Bichoku's animals reused on Moneditas' bills: cóndor ($50), ballena ($200),
 // yaguareté ($500), hornero ($1000). Copied from ~/src/bichoku/tools/art/animals.mjs (same studio,
 // same style). Frame: x 10..210, y 20..216; subjects face right, three-quarter view.
 import { PAPER, band, clamp, ell } from "../../addons/churrinche_kit/art/engraving.mjs";
@@ -115,30 +115,6 @@ export function condor(dr, ink) {
   dr.path(RUFF, { fill: PAPER, stroke: ink, "stroke-width": 1.3 * dr.L.ow, "stroke-linejoin": "round" });
   dr.line("M144,73 C148,75 152,79 153,84", ink, 1.1); // beak edge
   dr.eye(127, 72, 3.8, ink);
-}
-
-export function guanaco(dr, ink) {
-  const sil =
-    "M38,108 C38,94 54,88 76,88 C98,88 112,90 122,94 C126,78 132,62 138,52 C138,42 140,32 144,28 " +
-    "C147,25 151,28 150,34 C152,38 154,40 157,41 C162,44 168,50 174,57 C178,63 176,69 168,69 " +
-    "C160,69 154,67 150,71 C146,83 144,100 140,116 C138,132 128,140 112,142 C90,144 66,144 50,138 " +
-    "C42,132 38,122 38,108 Z";
-  const legs = ["M54,136 L50,170 L54,204", "M68,140 L68,172 L72,204", "M120,138 L124,170 L122,204", "M132,132 L138,168 L136,202"];
-  for (const leg of legs) dr.line(leg, ink, 3.4);
-  dr.line("M48,204 L58,204 M66,205 L76,205 M116,205 L126,205 M130,203 L140,203", ink, 2.4); // hooves
-  dr.path(sil, { fill: PAPER });
-  dr.engrave(sil, ink, (x, y) => {
-    if (Math.hypot(x - 154, y - 50) < 8) return 0;
-    if (y > 118 && x < 132) return 0.08; // pale belly
-    if (x > 156 && y > 52) return 0.55; // grey muzzle
-    const f = clamp(ell(x, y, 92, 104, 60, 44));
-    return 0.68 + 0.3 * f ** 3;
-  }, BODY(92));
-  dr.outline(sil, ink);
-  dr.line("M38,100 C32,104 30,112 34,118", ink, 2.4); // tail
-  dr.line("M143,32 C144,38 146,42 150,44", ink, 1); // inner ear
-  dr.circle(172, 62, 1.6, { fill: ink });
-  dr.eye(154, 50, 4.2, ink);
 }
 
 export function ballena(dr, ink) {

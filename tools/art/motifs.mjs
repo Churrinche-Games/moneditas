@@ -234,39 +234,6 @@ export function calden(dr, ink) {
 
 // --- bills ----------------------------------------------------------------------------------------
 
-/** $100: a young taruca (a fawn of the Andean deer): big ears, the dark Y on its face. */
-export function taruca(dr, ink) {
-  const sil =
-    "M40,112 C40,96 56,90 78,90 C100,90 114,92 124,96 C128,86 132,76 138,70 C136,60 140,52 148,50 " +
-    "C152,50 158,52 162,56 C168,60 174,66 178,72 C180,78 176,82 170,82 C162,82 156,82 152,86 " +
-    "C148,98 146,108 142,118 C138,134 128,140 112,142 C90,144 66,144 52,138 C44,132 40,124 40,112 Z";
-  const EARS = [
-    "M146,56 C136,44 128,34 130,28 C138,28 148,40 152,52 Z",
-    "M156,54 C158,40 164,32 172,30 C172,38 166,50 160,58 Z",
-  ];
-  const legs = ["M56,136 L54,170 L56,204", "M70,140 L70,172 L72,204", "M118,138 L120,170 L118,204", "M130,132 L134,168 L132,202"];
-  for (const leg of legs) dr.line(leg, ink, 3);
-  dr.line("M52,204 L60,204 M68,205 L76,205 M114,205 L122,205 M128,203 L136,203", ink, 2.4);
-  for (const e of EARS) {
-    dr.path(e, { fill: PAPER });
-    dr.engrave(e, ink, () => 0.5, { circles: [140, 120], r0: 60, r1: 110, a0: -PI, a1: 0, sp: 2.6 });
-    dr.outline(e, ink, 1.6);
-  }
-  dr.path(sil, { fill: PAPER });
-  dr.engrave(sil, ink, (x, y) => {
-    if (Math.hypot(x - 158, y - 64) < 7) return 0;
-    if (y > 120 && x < 132) return 0.06; // pale belly
-    if (x > 136 && x < 150 && y > 80 && y < 112) return 0.06; // pale throat
-    const f = clamp(ell(x, y, 92, 106, 60, 44));
-    return 0.55 + 0.35 * f ** 3;
-  }, { circles: [92, -160], r0: 190, r1: 360, a0: PI / 2 - 0.7, a1: PI / 2 + 0.7, sp: 2.6 });
-  dr.outline(sil, ink);
-  dr.line("M152,62 L160,72 L168,64 M160,72 L172,78", ink, 2.2); // the dark Y on the face
-  dr.line("M40,104 C34,104 32,110 36,114", ink, 2); // short tail
-  dr.circle(176, 76, 1.8, { fill: ink });
-  dr.eye(158, 62, 4, ink);
-}
-
 /** $2000: the Instituto Malbrán: a classical front with a columned portico and pediment. */
 export function malbran(dr, ink) {
   const body = rect(14, 96, 172, 62);
@@ -345,4 +312,58 @@ export function casaAlberdi(dr, ink) {
   dr.line("M50,114 L50,142 M56,114 L56,142 M62,114 L62,142 M138,114 L138,142 M144,114 L144,142 M150,114 L150,142", ink, 1.2);
   dr.line("M84,166 L116,166 L118,172 L82,172 Z", ink, 1.4);
   dr.line("M8,174 L192,174", ink, 1.8);
+}
+
+/** A headshot: head and long neck rising from the bottom, three-quarter view facing right. */
+function headshot(dr, ink, { sil, ears, eye, tone, details }) {
+  for (const e of ears) {
+    dr.path(e, { fill: PAPER });
+    dr.engrave(e, ink, () => 0.55, HLINES);
+    dr.outline(e, ink, 1.8);
+  }
+  dr.path(sil, { fill: PAPER });
+  dr.engrave(sil, ink, (x, y) => (Math.hypot(x - eye[0], y - eye[1]) < eye[2] * 1.9 ? 0 : tone(x, y)), {
+    circles: [100, -300], r0: 310, r1: 540, a0: PI / 2 - 0.4, a1: PI / 2 + 0.4, sp: 2.6,
+  });
+  dr.outline(sil, ink);
+  details();
+  dr.eye(eye[0], eye[1], eye[2], ink);
+}
+
+/** $20: a young guanaco's head and neck: tall ears, a grey muzzle, a pale throat. */
+export function guanacoHead(dr, ink) {
+  headshot(dr, ink, {
+    sil: "M52,200 C54,168 66,138 84,116 C94,102 100,88 104,74 C106,56 120,40 140,38 C156,36 168,46 176,56 C184,64 192,70 192,80 C192,88 184,90 174,90 C164,92 154,96 148,104 C140,118 136,142 138,200 Z",
+    ears: [leaf(124, 50, -2.0, 34, 7), leaf(142, 42, -1.45, 32, 7)],
+    eye: [152, 58, 5],
+    tone: (x, y) => {
+      if (ell(x, y, 140, 150, 16, 70) < 1) return 0.06; // pale throat
+      if (x > 172) return 0.4; // grey muzzle
+      return 0.6 + 0.3 * clamp(ell(x, y, 112, 110, 70, 90)) ** 3;
+    },
+    details: () => {
+      dr.circle(186, 76, 2, { fill: ink }); // nostril
+      dr.line("M178,86 C182,88 186,87 190,84", ink, 1.4); // mouth
+      dr.line("M126,40 C128,46 130,50 134,52", ink, 1); // inner ear
+    },
+  });
+}
+
+/** $100: a young taruca's head and neck: big round ears, the dark Y on its face, a white throat. */
+export function tarucaHead(dr, ink) {
+  headshot(dr, ink, {
+    sil: "M56,200 C58,170 70,140 88,120 C98,106 104,92 108,80 C110,62 124,48 142,46 C156,44 168,52 174,62 C180,70 186,76 184,84 C182,90 174,92 166,92 C158,94 152,98 148,106 C140,120 136,146 138,200 Z",
+    ears: [leaf(126, 56, -2.35, 46, 15), leaf(146, 50, -1.15, 44, 15)],
+    eye: [154, 66, 5],
+    tone: (x, y) => {
+      if (ell(x, y, 142, 132, 16, 34) < 1) return 0.04; // white throat patch
+      if (x > 170 && y > 74) return 0.35; // pale muzzle
+      return 0.55 + 0.3 * clamp(ell(x, y, 114, 116, 70, 90)) ** 3;
+    },
+    details: () => {
+      dr.path("M160,54 C166,62 170,70 176,80 L172,82 C166,74 160,64 156,56 Z", { fill: ink }); // the dark stripe down the face
+      dr.ellipse(182, 86, 4, 3, { fill: ink }); // nose
+      dr.line("M120,48 C126,56 130,62 132,68 M150,40 C154,48 156,54 156,60", ink, 1.1); // inside the ears
+    },
+  });
 }

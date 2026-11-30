@@ -9,6 +9,8 @@ import * as A from "./animals.mjs";
 /** frame: the motif's own [x, y, size] square (Bichoku's animals use 10..210 × 20..216). */
 const NEW = [0, 0, 200];
 const ANIMAL = [10, 18, 200];
+/** Headshots are zoomed in like the bills' portraits: the neck runs off the bottom of the frame. */
+const HEADSHOT = [10, 8, 170];
 
 export const PIECES = [
   { id: "c5", ink: "#a35f2c", draw: M.sol, frame: NEW },
@@ -19,9 +21,9 @@ export const PIECES = [
   { id: "p2", ink: "#a8477a", draw: M.paloBorracho, frame: NEW },
   { id: "p5", ink: "#a0522d", draw: M.arrayan, frame: NEW },
   { id: "p10", ink: "#5a6b2e", draw: M.calden, frame: NEW },
-  { id: "b20", ink: "#9c3b2e", draw: A.guanaco, frame: ANIMAL },
+  { id: "b20", ink: "#9c3b2e", draw: M.guanacoHead, frame: NEW, box: HEADSHOT },
   { id: "b50", ink: "#4f5a66", draw: A.condor, frame: ANIMAL },
-  { id: "b100", ink: "#6a3f86", draw: M.taruca, frame: ANIMAL },
+  { id: "b100", ink: "#6a3f86", draw: M.tarucaHead, frame: NEW, box: HEADSHOT },
   { id: "b200", ink: "#2a6a6e", draw: A.ballena, frame: ANIMAL },
   { id: "b500", ink: "#3d7a45", draw: A.yaguarete, frame: ANIMAL },
   { id: "b1000", ink: "#b5532a", draw: A.hornero, frame: ANIMAL },
@@ -57,6 +59,8 @@ export function pieceSvg(index, level) {
     return svg(200, 200, d.items.join("\n") + "\n" + placed(p, level, [44, 14, 112]));
   }
   d.add("rect", { x: 2, y: 2, width: 296, height: 146, rx: 8, fill: PAPER, stroke: p.ink, "stroke-width": 3 * level.ow });
-  d.add("rect", { x: 10, y: 10, width: 280, height: 130, rx: 4, fill: "none", stroke: p.ink, "stroke-width": 1.2 * level.ln });
-  return svg(300, 150, d.items.join("\n") + "\n" + placed(p, level, [16, 12, 126]));
+  const frame = `<rect x="10" y="10" width="280" height="130" rx="4" fill="none" stroke="${p.ink}" stroke-width="${+(1.2 * level.ln).toFixed(2)}"/>`;
+  const clip = `<clipPath id="inside"><rect x="10" y="10" width="280" height="130" rx="4"/></clipPath>`;
+  const motif = `<g clip-path="url(#inside)">\n${placed(p, level, p.box ?? [16, 12, 126])}\n</g>`;
+  return svg(300, 150, `${clip}\n${d.items.join("\n")}\n${motif}\n${frame}`);
 }

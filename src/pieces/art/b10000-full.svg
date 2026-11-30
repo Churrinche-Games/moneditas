@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" width="600" height="300">
+<clipPath id="inside"><rect x="10" y="10" width="280" height="130" rx="4"/></clipPath>
 <rect x="2" y="2" width="296" height="146" rx="8" fill="#f1e6d6" stroke="#2f5f8f" stroke-width="3"/>
-<rect x="10" y="10" width="280" height="130" rx="4" fill="none" stroke="#2f5f8f" stroke-width="1.2"/>
+<g clip-path="url(#inside)">
 <g transform="translate(16 12) scale(0.63) translate(0 0)">
 <path d="M60,190 L60,22" stroke="#2f5f8f" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="60" cy="20" r="4" fill="#2f5f8f"/>
@@ -29,4 +30,6 @@
 <path d="M20,182 C40,178 60,178 80,182 C100,186 120,186 140,182 C156,178 172,178 186,180" stroke="#2f5f8f" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M34,194 C54,190 74,190 94,194 M110,194 C130,190 150,190 170,194" stroke="#2f5f8f" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
+</g>
+<rect x="10" y="10" width="280" height="130" rx="4" fill="none" stroke="#2f5f8f" stroke-width="1.2"/>
 </svg>
