@@ -55,7 +55,7 @@ The portfolio says to never reproduce real denominations. **Moneditas shows real
 
 ## The pieces
 
-Tier n plays the role of 2ⁿ in 2048. **Each piece follows one design that actually circulated** (Juan, 2026-11-30). Where a value had several ($2, $5 and $10 were bills before coins; the $100 had Roca and Evita), pick the one with the best motif to draw, preferring the animal and tree series. The card's year and price describe that design. If the $100 taruca never circulated, the $100 uses another real $100 design without its portrait. The motif comes from what the real piece showed, simplified to one subject, with **no portraits**. A person becomes a building, flower or animal tied to the piece. The bills' animals are drawn as young animals in the portfolio's chibi engraving style.
+Tier n plays the role of 2ⁿ in 2048. **Each piece follows one design that actually circulated** (Juan, 2026-11-30). Where a value had several ($2, $5 and $10 were bills before coins; the $100 had Roca and Evita), pick the one with the best motif to draw, preferring the animal and tree series. The card's year and price describe that design. The motif comes from what the real piece showed, simplified to one subject, with **no portraits**. A person becomes a building, flower or animal tied to the piece. The bills' animals are drawn as young animals in the portfolio's chibi engraving style.
 
 | Tier | Piece | Like 2048's | Motif (to confirm in research) |
 |---|---|---|---|
@@ -69,7 +69,7 @@ Tier n plays the role of 2ⁿ in 2048. **Each piece follows one design that actu
 | 8 | $10 coin | 256 | Caldén |
 | 9 | $20 bill | 512 | Guanaco |
 | 10 | $50 bill | 1024 | Cóndor |
-| 11 | **$100 bill: the win** | **2048** | Taruca, if it circulated; otherwise a symbol from a real $100 |
+| 11 | **$100 bill: the win** | **2048** | Taruca (it circulated: Juan) |
 | 12 | $200 bill | 4096 | Ballena franca |
 | 13 | $500 bill | 8192 | Yaguareté |
 | 14 | $1000 bill | 16384 | Hornero |
@@ -168,4 +168,5 @@ The portfolio's release process, the same split as Bichoku. The build plan ends 
 - **2026-11-30 Goal:** endless with an album, and a first big win at $100, the same difficulty as 2048.
 - **2026-11-30 Album:** cards about what each piece bought when it came out; only some cards get a "hoy" punchline; facts are real and sourced, and Juan double-checks them.
 - **2026-11-30 Designs:** each piece follows a design that actually circulated, the one with the best motif.
+- **2026-11-30 Design approved** (Juan), with the $100 taruca confirmed as a bill that circulated.
 - **2026-11-30 Build:** Bichoku's approach (logic in scripts, art by Node script, texts in CSVs).
