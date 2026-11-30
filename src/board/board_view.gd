@@ -6,7 +6,6 @@ extends Control
 signal swiped(dir: Vector2i)
 signal turn_shown
 
-const PAPER := Color("#f1e6d6")
 const CELL := Color("#e3d2ba")
 const LINE := Color("#4a3b2e")
 const SLIDE_TIME := 0.1
@@ -187,30 +186,4 @@ func _draw_pop(f: float) -> void:
 
 
 func _draw_piece(r: Rect2, tier: int, alpha: float) -> void:
-	var ink := Color(Pieces.ink(tier), alpha)
-	var paper := Color(PAPER, alpha)
-	var texture := Pieces.texture(tier, true)
-	if texture:
-		draw_texture_rect(texture, r, false, Color(1, 1, 1, alpha))
-	elif Pieces.is_bill(tier):
-		draw_rect(r, paper)
-		draw_rect(r.grow(-r.size.y * 0.04), ink, false, r.size.y * 0.03)
-	else:
-		var radius := r.size.x / 2.0
-		draw_circle(r.get_center(), radius, paper, true, -1, true)
-		draw_circle(r.get_center(), radius * 0.94, ink, false, radius * 0.05, true)
-	_draw_label(r, tier, ink)
-
-
-## The value, small: under a coin's centre, at the right of a bill.
-func _draw_label(r: Rect2, tier: int, ink: Color) -> void:
-	var font := get_theme_default_font()
-	var font_size := int(cell_size() * 0.17)
-	var text := Pieces.label(tier)
-	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-	var at: Vector2
-	if Pieces.is_bill(tier):
-		at = Vector2(r.end.x - w - r.size.y * 0.14, r.end.y - r.size.y * 0.16)
-	else:
-		at = Vector2(r.get_center().x - w / 2.0, r.position.y + r.size.y * 0.88)
-	draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, ink)
+	PieceView.draw_piece(self, r, tier, alpha)

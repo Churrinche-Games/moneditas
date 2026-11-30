@@ -19,8 +19,25 @@ func _album(found: Array[int]) -> AlbumView:
 func test_missing_slots_show_question_mark() -> void:
 	var album := _album([1, 2] as Array[int])
 	assert_eq(album.slot(3).text, "?")
-	assert_null(album.slot(3).icon)
-	assert_eq(album.slot(1).text, "5¢")
+	assert_eq(album.slot(3).find_children("*", "PieceView", true, false).size(), 0)
+
+
+func test_found_slots_show_the_piece_with_its_value_inside() -> void:
+	var album := _album([1, 2] as Array[int])
+	assert_eq(album.slot(1).text, "", "the value is drawn inside the coin, not under it")
+	var views := album.slot(1).find_children("*", "PieceView", true, false)
+	assert_eq(views.size(), 1)
+	assert_eq((views[0] as PieceView).tier, 1)
+
+
+func test_card_shows_the_piece_with_its_value() -> void:
+	var host := _host(Vector2(720, 1280))
+	var sheet := KitSheet.new()
+	host.add_child(sheet)
+	AlbumView.open_card(sheet, 11)
+	var views := sheet.find_children("*", "PieceView", true, false)
+	assert_eq(views.size(), 1)
+	assert_eq((views[0] as PieceView).tier, 11)
 
 
 func test_title_counts_the_pieces() -> void:

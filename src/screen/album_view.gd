@@ -121,9 +121,10 @@ func _layout() -> void:
 
 ## Fills a sheet with a piece's card: its drawing, name, motif and what it bought.
 static func open_card(sheet: KitSheet, tier: int) -> void:
-	var texture := Pieces.texture(tier, true)
-	if texture:
-		sheet.add_image(texture, 220)
+	var holder := sheet.add_image(null, 220)
+	var piece := PieceView.new(tier)
+	piece.set_anchors_preset(Control.PRESET_FULL_RECT)
+	holder.add_child(piece)
 	var title := sheet.add_title(TranslationServer.translate(Pieces.name_key(tier)))
 	title.add_theme_color_override("font_color", Pieces.ink(tier))
 	sheet.add_text(TranslationServer.translate(Pieces.motif_key(tier)))
@@ -140,23 +141,30 @@ class AlbumSlot:
 		tier = t
 		flat = true
 		focus_mode = Control.FOCUS_NONE
-		expand_icon = true
-		icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 
 	func set_found(value: bool) -> void:
 		found = value
-		text = Pieces.label(tier) if found else "?"
-		icon = Pieces.texture(tier, true) if found else null
+		text = "" if found else "?"
+		for child in get_children():
+			if child is PieceView:
+				child.free()
+		if found:
+			var piece := PieceView.new(tier)
+			piece.set_anchors_preset(Control.PRESET_FULL_RECT)
+			piece.offset_left = 8
+			piece.offset_top = 8
+			piece.offset_right = -8
+			piece.offset_bottom = -8
+			add_child(piece)
 		var ink := Pieces.ink(tier) if found else Color(LINE, 0.5)
 		add_theme_color_override("font_color", ink)
 		add_theme_color_override("font_hover_color", ink)
 		add_theme_color_override("font_pressed_color", ink)
 		queue_redraw()
 
-	## Without a drawing (not found, or no art yet): the piece's outline.
+	## A piece not found yet: its outline.
 	func _draw() -> void:
-		if icon != null:
+		if found:
 			return
 		var r := Rect2(Vector2.ZERO, size).grow(-size.x * 0.12)
 		var ink := Color(Pieces.ink(tier), 1.0 if found else 0.35)

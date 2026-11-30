@@ -9,7 +9,7 @@ const SHOW_TIME := 3.0
 
 var _queue: Array[int] = []
 var _time := 0.0
-var _image: TextureRect
+var _image: PieceView
 var _title: Label
 var _name: Label
 
@@ -20,10 +20,8 @@ func _init() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 16)
 	add_child(row)
-	_image = TextureRect.new()
-	_image.custom_minimum_size = Vector2(96, 72)
-	_image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_image = PieceView.new(1, false)
+	_image.custom_minimum_size = Vector2(128, 80)
 	row.add_child(_image)
 	var texts := VBoxContainer.new()
 	texts.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -86,7 +84,8 @@ func _next() -> void:
 func _show_current() -> void:
 	_time = 0.0
 	var tier := _queue[0]
-	_image.texture = Pieces.texture(tier, false)
+	_image.tier = tier
+	_image.queue_redraw()
 	_title.text = tr("NEW_PIECE")
 	_name.text = tr(Pieces.name_key(tier))
 	_name.add_theme_color_override("font_color", Pieces.ink(tier))
