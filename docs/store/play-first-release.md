@@ -135,11 +135,11 @@ Tick that the store assets were **made with AI**.
 
    es-419
    ```
-   Primera versión.
+   Primera versión: de 5 centavos a $20.000, y un álbum con las 17 piezas.
    ```
    en-US
    ```
-   First release.
+   First release: from 5 centavos to 20,000 pesos, and an album of all 17 pieces.
    ```
 4. Countries: all. Send for review.
 5. Record the date and the store URL in `docs/release-checklist.md`.
