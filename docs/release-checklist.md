@@ -9,7 +9,7 @@ The build plan ends at a release candidate: the game complete, all checks passin
    open.
 2. **Privacy policy:** publish `docs/privacy-policy.md` on the site at
    `https://churrinche-games.github.io/moneditas/privacy/` (the site repo; a push deploys it).
-3. **Play Console:** create the app (`com.churrinche.moneditas`, free). Listing from
+3. **Play Console:** follow the kit's `docs/play-first-release.md`, field by field. Create the app (`com.churrinche.moneditas`, free). Listing from
    `docs/store/listing.es-419.md` and `listing.en-US.md`. Graphics from `tools/store.sh`:
    `build/store/icon-512.png`, `feature-<lang>.png` and `screenshots/<lang>/` (phone 1080×1920, also
    for the tablet slots, and 1080×2160; tablet 1536×2048). Label the store assets as made with AI.
