@@ -6,9 +6,10 @@ The build plan ends at a release candidate: the game complete, all checks passin
 
 **Status (2026-12-01):** repo public at https://github.com/Churrinche-Games/moneditas; privacy policy
 live at https://churrinche-games.github.io/moneditas/privacy/; Play app created and version 0.1.0
-(code 1) sent for review (`docs/store/play-first-release.md` has what was entered); itch.io public at
-https://churrinche-games.itch.io/moneditas, web only (`docs/store/itch.md`). Left: Play approval,
-then step 7.
+(code 1) published on Play at https://play.google.com/store/apps/details?id=com.churrinche.moneditas
+(`docs/store/play-first-release.md` has what was entered); itch.io public at
+https://churrinche-games.itch.io/moneditas, web only (`docs/store/itch.md`). Step 7: kit v0.7.1
+marks Moneditas released.
 
 1. **Repo:** create `github.com/Churrinche-Games/moneditas` and push `main` (commits already use the
    noreply address). Check that the About screen's source link and the Feedback screen's issues link
