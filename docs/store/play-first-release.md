@@ -38,7 +38,7 @@ from `listing.es-419.md` and `listing.en-US.md`; if those change, change this to
 |---|---|
 | App or game | Game |
 | Category | Puzzle |
-| Tags | Puzzle, Casual, Offline, Single player |
+| Tags | Puzzle, Casual, plus any other fitting one from the Console's list (Offline and Single player aren't offered) |
 | Email | `churrinchegames@gmail.com` |
 | Phone | (empty) |
 | Website | `https://churrinche-games.github.io` |
