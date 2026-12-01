@@ -22,7 +22,7 @@ expect "$dir/cover-630x500.png" 630 500
 check test_icon_and_feature_graphics '[ -z "$bad" ]'
 bad=""
 for lang in es-419 en-US; do
-  for size in 1080x1920 1080x2160 1536x2048 1280x720; do
+  for size in 1080x1920 1080x2160 1536x2048 1920x1080; do
     for scene in board new-piece album win; do
       expect "$dir/screenshots/$lang/$size-$scene.png" "${size%x*}" "${size#*x}"
     done

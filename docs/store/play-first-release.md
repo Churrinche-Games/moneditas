@@ -120,7 +120,7 @@ Screenshots in this order: board, new-piece, album, win.
 | Phone | `screenshots/es-419/1080x1920-{board,new-piece,album,win}.png`, then `1080x2160-…` | `screenshots/en-US/…` |
 | 7-inch tablet | `screenshots/es-419/1080x1920-…` | `screenshots/en-US/1080x1920-…` |
 | 10-inch tablet | `screenshots/es-419/1536x2048-…` | `screenshots/en-US/1536x2048-…` |
-| Chromebook | `screenshots/es-419/1280x720-…` | `screenshots/en-US/1280x720-…` |
+| Desktop (Chromebook) | `screenshots/es-419/1920x1080-…` | `screenshots/en-US/1920x1080-…` |
 | Video | (empty) | |
 
 Tick that the store assets were **made with AI**.

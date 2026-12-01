@@ -8,9 +8,10 @@ extends SceneTree
 const BASE := Vector2(720, 1280)
 const SCENES: Array[StringName] = [&"board", &"new-piece", &"album", &"win"]
 ## Phone 9:16 (also Play's tablet slots), a tall phone at Play's 2:1 limit, a 4:3 tablet in portrait
-## (the game is portrait-locked), and the 16:9 desktop window of the web build.
+## (the game is portrait-locked), and a 16:9 desktop window (Play's desktop slot needs each side
+## at least 1080 px).
 const SIZES: Array[Vector2i] = [
-	Vector2i(1080, 1920), Vector2i(1080, 2160), Vector2i(1536, 2048), Vector2i(1280, 720)
+	Vector2i(1080, 1920), Vector2i(1080, 2160), Vector2i(1536, 2048), Vector2i(1920, 1080)
 ]
 const DIR := "user://shots"
 ## A game well under way: coins and the first bills.
