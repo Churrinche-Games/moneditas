@@ -20,6 +20,8 @@ A small, free, open-source, Argentine-themed game by Churrinche Games, made with
 ```sh
 tools/check.sh   # everything: import, GUT tests, shell tests, lint, format. Must pass before work is done.
 tools/export.sh web|aab|aab-release   # builds into build/; releases go through the kit's publish tool (release-game skill)
+tools/store.sh   # store graphics and screenshots into build/store (wipes it first: run before clip.sh)
+tools/clip.sh    # the gameplay clip (tools/clip, Movie Maker + ffmpeg) into build/store/clip-<lang>.mp4
 ```
 
 GUT exits 0 when a test script fails to parse, so use `tools/check.sh`, not bare GUT, to call something done.
