@@ -34,6 +34,12 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	# A hidden or covered window isn't drawn, and Movie Maker then repeats the last image while
+	# the sound goes on: a frozen clip. Fail instead (clip.sh keeps the window on top).
+	if not DisplayServer.window_can_draw():
+		push_error("clip: the window stopped drawing at %.2f s; the recording is frozen" % _time)
+		get_tree().quit(1)
+		return
 	while _next_swipe < Plan.SWIPES.size() and _time >= float(Plan.SWIPES[_next_swipe].at):
 		_screen.swipe(Plan.SWIPES[_next_swipe].dir)
 		_next_swipe += 1

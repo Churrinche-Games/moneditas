@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Records the gameplay clip (tools/clip) with Godot's Movie Maker and converts it for the stores:
 # build/store/clip-es-419.mp4 and clip-en-US.mp4, 1080x1920, 30 fps, H.264 + AAC.
-# Opens a window for about 20 s per language. Needs ffmpeg (Homebrew).
+# Opens a window, kept on top, for about 20 s per language. Needs ffmpeg (Homebrew).
 #   tools/clip.sh
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -37,7 +37,8 @@ for pair in es:es-419 en:en-US; do
   store_lang="${pair#*:}"
   avi="$raw/$lang.avi"
   rm -f "$avi"
-  "$GODOT" --path "$root" --write-movie "$avi" --fixed-fps 30 res://tools/clip/clip.tscn -- "$lang"
+  # On top: macOS stops drawing a covered window, and the clip would freeze (clip.gd fails then).
+  "$GODOT" --path "$root" --always-on-top --write-movie "$avi" --fixed-fps 30 res://tools/clip/clip.tscn -- "$lang"
   ffmpeg -v error -y -i "$avi" \
     -vf "scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p" \
     -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv \
