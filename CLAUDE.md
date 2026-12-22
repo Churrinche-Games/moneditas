@@ -44,7 +44,7 @@ docs/superpowers/      specs/ and plans/
 - **TDD is the rule:** write a failing test first, watch it fail, then write the minimal code to pass.
 - Feature folders in `src/`; tests in `tests/` mirroring them. Pure logic in plain `RefCounted` scripts, out of nodes and scenes.
 - Static typing in GDScript everywhere.
-- Art follows the kit's engraving style (design doc, Art direction; reference `~/src/game-kit/tools/art/engraving-study.html`).
+- Art keeps this released game's look: young, round animals in the kit's engraving style (reference `~/src/game-kit/tools/art/engraving-study.html`). The studio's art engine now traces subjects from CC0 photos: before making or changing a drawing, read `~/src/game-kit/.claude/skills/game-art/SKILL.md`. Don't redraw this game's art unless Juan asks.
 - Pin new dependencies to existing major versions; don't add a dependency when a few lines will do.
 - Keystores and passwords never enter the repo.
 - Never add co-author or AI attribution to commits or PRs.
