@@ -155,6 +155,22 @@ func test_album_progress_shows() -> void:
 	assert_eq(screen.album_button().text, "Album 3/17")
 
 
+func test_more_games_opens_the_sites_page() -> void:
+	_save_board(_row([1]), [1] as Array[int])
+	var screen := _screen()
+	screen.settings_button().pressed.emit()
+	var opened: Array[String] = []
+	KitLinks.opener = func(url: String) -> void: opened.append(url)
+	for b: Button in _open_sheet_of(screen).find_children("*", "Button", true, false):
+		if b.text == tr("KIT_MORE_GAMES"):
+			b.pressed.emit()
+	KitLinks.opener = OS.shell_open
+	assert_eq(opened.size(), 1)
+	assert_string_starts_with(
+		opened[0], "https://churrinche-games.github.io/mas-juegos/?game=moneditas&store=play&lang="
+	)
+
+
 func test_settings_has_more_games_and_no_support_on_play() -> void:
 	_save_board(_row([1]), [1] as Array[int])
 	var screen := _screen()
